@@ -1,927 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>VibeCraft — сайты для своих</title>
-    <meta name="description" content="VibeCraft автоматически превращает описание вашей идеи в современный сайт: заявка, сборка, проверка и онлайн-предпросмотр.">
-    <meta name="theme-color" content="#F8FAFC">
-    <meta property="og:title" content="VibeCraft — сайты для своих">
-    <meta property="og:description" content="Создаём понятные и современные сайты для людей и небольших проектов.">
-    <!-- Шрифты -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* ========== ОБЩИЕ СТИЛИ ========== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #0E1014;
-            --accent: #FF7849;
-            --text-dark: #F2F4F7;
-            --text-light: #A0A6B2;
-            --card-bg: #191C22;
-            --shadow: 0 14px 36px rgba(0,0,0,0.22);
-            --shadow-hover: 0 22px 48px rgba(0,0,0,0.36);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-dark);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            width: 100%;
-        }
-
-        /* ========== КНОПКИ ========== */
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: white;
-            box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
-        }
-
-        .btn-primary:hover {
-            background-color: #ea580c;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(249, 115, 22, 0.4);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--text-dark);
-            border: 2px solid var(--accent);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--accent);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(249, 115, 22, 0.3);
-        }
-
-        /* ========== ШАПКА С МЕНЮ-БУРГЕРОМ ========== */
-        header {
-            background-color: rgba(16,18,23,0.88);
-            backdrop-filter: blur(8px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-            padding: 15px 0;
-        }
-
-        .header-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        /* Гамбургер (скрыт на десктопе) */
-        .burger {
-            display: none;
-            font-size: 2rem;
-            cursor: pointer;
-            color: var(--text-dark);
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            transition: color 0.2s;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .nav-link:hover {
-            color: var(--accent);
-        }
-
-        .nav-link.active {
-            color: var(--accent);
-            border-bottom: 2px solid var(--accent);
-        }
-
-        /* Мобильное меню */
-        @media (max-width: 768px) {
-            .burger {
-                display: block;
-            }
-            .nav-menu {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                background: #191C22;
-                padding: 20px;
-                border-radius: 20px;
-                box-shadow: var(--shadow);
-                margin-top: 15px;
-            }
-            .nav-menu.show {
-                display: flex;
-            }
-            .nav-link {
-                width: 100%;
-                text-align: center;
-                padding: 10px;
-            }
-        }
-
-        /* ========== ОСНОВНОЙ КОНТЕЙНЕР ========== */
-        .section-container {
-            flex: 1;
-            padding: 40px 0;
-        }
-
-        .page-section {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .page-section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ========== КАРТОЧКИ ========== */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 30px;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .card i {
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            margin-bottom: 10px;
-            font-size: 1.4rem;
-        }
-
-        .card p {
-            color: var(--text-light);
-        }
-
-        /* ========== КОМАНДА ========== */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .team-card {
-            background: var(--card-bg);
-            border-radius: 32px;
-            padding: 25px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s;
-        }
-
-        .team-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .team-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: #33241F;
-            margin: 0 auto 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: var(--accent);
-        }
-
-        .team-card h3 {
-            margin-bottom: 5px;
-        }
-
-        .team-card .role {
-            color: var(--accent);
-            font-weight: 500;
-            margin-bottom: 10px;
-        }
-
-        /* ========== ФОРМА ========== */
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 15px 20px;
-            border: 1px solid #e2e8f0;
-            border-radius: 40px;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group textarea {
-            border-radius: 30px;
-            resize: vertical;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .form-error {
-            color: #e11d48;
-            font-size: 0.9rem;
-            margin-top: 5px;
-            display: none;
-        }
-
-        .form-success {
-            color: #10b981;
-            font-size: 1rem;
-            margin-top: 15px;
-            text-align: center;
-            display: none;
-        }
-
-        /* ========== ВАКАНСИИ ========== */
-        .vacancy-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .vacancy-card {
-            background: var(--card-bg);
-            border-radius: 32px;
-            padding: 30px;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s;
-        }
-
-        .vacancy-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .vacancy-card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            color: var(--accent);
-        }
-
-        .vacancy-short {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-        }
-
-        details {
-            width: 100%;
-        }
-
-        summary {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: var(--accent);
-            color: white;
-            border-radius: 40px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: background-color 0.3s;
-            list-style: none;
-            text-align: center;
-            margin: 15px 0 0;
-        }
-
-        summary:hover {
-            background-color: #ea580c;
-        }
-
-        summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .vacancy-details {
-            margin-top: 20px;
-            border-top: 1px solid #eef2f6;
-            padding-top: 20px;
-        }
-
-        .vacancy-details ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .vacancy-details li {
-            margin: 8px 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .vacancy-details li i {
-            color: var(--accent);
-            font-size: 1rem;
-        }
-
-        .btn-response {
-            display: inline-block;
-            margin-top: 20px;
-            background-color: var(--accent);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background-color 0.3s;
-            border: none;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        /* ========== НОВОСТИ ========== */
-        .news-grid {
-            display: grid;
-            gap: 30px;
-        }
-
-        .news-item {
-            background: var(--card-bg);
-            border-radius: 32px;
-            padding: 30px;
-            box-shadow: var(--shadow);
-        }
-
-        .news-date {
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .news-title {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-
-        /* ========== ГАЙДЫ ========== */
-        .guide-step {
-            background: var(--card-bg);
-            border-radius: 32px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
-        }
-
-        .guide-step h3 {
-            color: var(--accent);
-            margin-bottom: 15px;
-            font-size: 1.6rem;
-        }
-
-        .guide-step ul, .guide-step ol {
-            margin-left: 20px;
-            color: var(--text-light);
-        }
-
-        .guide-step li {
-            margin: 8px 0;
-        }
-
-        .guide-scheme {
-            background: #ffedd5;
-            border-radius: 24px;
-            padding: 20px;
-            margin: 20px 0;
-            font-family: monospace;
-            white-space: pre-wrap;
-            border-left: 5px solid var(--accent);
-        }
-
-        /* ========== ПОДВАЛ ========== */
-        footer {
-            background: white;
-            padding: 30px 0;
-            text-align: center;
-            border-top: 1px solid #eef2f6;
-            color: var(--text-light);
-        }
-
-        /* ========== МОДАЛКА ========== */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 10px;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 40px;
-            max-width: 600px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 30px;
-            position: relative;
-            box-shadow: var(--shadow-hover);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 2rem;
-            cursor: pointer;
-            color: var(--text-light);
-            transition: color 0.2s;
-        }
-
-        .modal-close:hover {
-            color: var(--accent);
-        }
-
-        .checkbox-group {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .checkbox-group label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        /* ========== АДАПТАЦИЯ ========== */
-        @media (max-width: 576px) {
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.8rem; }
-            .team-grid { grid-template-columns: 1fr; }
-            .vacancy-grid { grid-template-columns: 1fr; }
-            .modal-content { padding: 20px; }
-        }
-
-        /* VibeCraft visual refresh */
-        body { background:var(--bg); color:var(--text-dark); }
-        header { border-bottom:1px solid rgba(255,255,255,.07); box-shadow:0 8px 30px rgba(0,0,0,.18); }
-        .logo { letter-spacing:-.06em; }
-        .nav-link { color:#c7cbd3; }
-        .nav-link.active { border-bottom-color:var(--accent); }
-        .section-container { padding:34px 0 70px; }
-        .page-section h1 { letter-spacing:-.045em; }
-        .page-section h2 { font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-.035em; margin:34px 0 14px; }
-        #home-section .container { position:relative; padding-top:45px; }
-        #home-section .container:after { content:""; position:absolute; z-index:-1; width:440px; height:440px; right:-120px; top:-80px; border-radius:50%; background:radial-gradient(circle,rgba(255,120,73,.16),transparent 68%); pointer-events:none; }
-        .hero-kicker { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(255,120,73,.32); color:#ff9b78; background:rgba(255,120,73,.08); border-radius:40px; padding:8px 13px; font-size:10px; font-weight:800; letter-spacing:.14em; margin-bottom:20px; }
-        #home-section h1 { max-width:900px; font-size:clamp(2.6rem,6.8vw,5.3rem); line-height:1.04; letter-spacing:-.065em; margin-bottom:20px; background:linear-gradient(110deg,#fff 5%,#f3d9ce 62%,#ff8b61 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-        .hero-lead { max-width:700px; font-size:clamp(1rem,2vw,1.22rem)!important; color:#aeb4bf; line-height:1.75; margin-bottom:24px!important; }
-        .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:17px; }
-        .hero-actions .btn { padding:13px 22px; }
-        .hero-note { color:#747b87; font-size:9px; font-weight:800; letter-spacing:.19em; margin:0 0 48px; }
-        .btn-primary { background:linear-gradient(135deg,#ff9169,#ff6d43); color:#191b20; box-shadow:0 8px 26px rgba(255,120,73,.2); font-weight:800; }
-        .btn-primary:hover { background:#ff9b78; }
-        .btn-outline { color:#e7e9ed; border:1px solid #41454f; }
-        .btn-outline:hover { color:#17191e; border-color:var(--accent); }
-        .team-grid,.cards-grid { gap:16px; margin:24px 0 50px; }
-        .team-card,.card { background:linear-gradient(145deg,#1d2027,#17191e); border:1px solid #2b2f38; border-radius:22px; box-shadow:var(--shadow); }
-        .team-card { padding:28px 22px; }
-        .team-card:hover,.card:hover { border-color:#4b3932; transform:translateY(-5px); }
-        .team-avatar { background:linear-gradient(145deg,#3b2922,#241e1c); color:#ff946e; border:1px solid rgba(255,120,73,.18); }
-        .team-card .role { color:#ff9874; font-size:.88rem; }
-        .team-card p,.card p { color:#a3a9b4; }
-        .card i { color:#ff8b63; }
-        .form-group input,.form-group textarea,.form-group select { background:#171a20!important; color:#f2f4f7!important; border:1px solid #343943!important; border-radius:12px!important; }
-        .form-group input::placeholder,.form-group textarea::placeholder { color:#747b87; }
-        .news-item,.vacancy-card,.guide-step { background:#191c22; border:1px solid #2b2f38; border-radius:18px; }
-        footer { background:#121419; color:#858c98; border-top:1px solid #282c34; padding:24px 0; }
-        footer a:hover { color:#ff9874!important; }
-        #modalOverlay { background:rgba(0,0,0,.72); }
-        .burger { background:transparent; border:0; border-radius:12px; padding:9px 12px; min-width:44px; min-height:44px; }
-        .burger:focus-visible,.nav-link:focus-visible,.btn:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-        @media(max-width:600px) {
-            .container { padding-left:16px; padding-right:16px; }
-            header { padding:9px 0; }
-            .logo { font-size:1.55rem; }
-            .section-container { padding:20px 0 42px; }
-            .hero-actions { display:grid; grid-template-columns:1fr; }
-            .hero-actions .btn { width:100%; min-height:48px; }
-            .cards-grid,.team-grid,.vacancy-grid { grid-template-columns:1fr; gap:13px; }
-            .card,.team-card,.vacancy-card,.news-item,.guide-step { padding:20px; }
-            .form-group input,.form-group textarea,.form-group select { min-height:48px; font-size:16px; }
-            .form-group textarea { min-height:120px; }
-            .modal-overlay { align-items:flex-end; padding:0; }
-            .modal-content { border-radius:22px 22px 0 0; max-height:88dvh; padding:24px 18px calc(20px + env(safe-area-inset-bottom)); }
-            .modal-close { min-width:44px; min-height:44px; display:grid; place-items:center; }
-            .checkbox-group { grid-template-columns:1fr; }
-            .checkbox-group label { min-height:42px; }
-        }
-        @media(max-width:768px) {
-            #home-section .container { padding-top:25px; }
-            #home-section .container:after { width:260px; height:260px; right:-80px; top:-30px; }
-            .hero-note { margin-bottom:32px; }
-            .nav-menu { background:#191c22; border:1px solid #2b2f38; }
-            .nav-link { color:#e5e7eb; }
-        }
-
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="VibeCraft — AI-assisted digital studio. Создаём сайты и цифровые продукты: от идеи и дизайна до проверенного онлайн-результата.">
+<meta property="og:title" content="VibeCraft — цифровые продукты нового уровня">
+<meta property="og:description" content="Опишите идею. Мы превратим её в продуманный цифровой продукт.">
+<title>VibeCraft — цифровые продукты нового уровня</title>
+<link rel="preconnect" href="https://aikuhjxmcxstfanmxgot.supabase.co">
+<style>
+:root{color-scheme:dark;--bg:#101114;--bg2:#15171c;--panel:#1a1d23;--panel2:#20242c;--line:#30343e;--text:#f4f4f5;--muted:#9ba1ad;--accent:#ff7849;--accent2:#ff9a72;--green:#82d8a8;--radius:24px;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}a{color:inherit}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.topbar{position:sticky;top:0;z-index:30;background:#101114e8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0d}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;font-size:21px;letter-spacing:-.06em}.brandmark{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ffa17c,#ff653d);color:#17191e;font-size:18px;box-shadow:0 6px 22px #ff784933}.brand span{color:var(--accent)}.navlinks{display:flex;align-items:center;gap:28px}.navlinks a{font-size:13px;color:#b9bec8;text-decoration:none;transition:color .2s}.navlinks a:hover{color:white}.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:14px;background:var(--accent);color:#17191e;text-decoration:none;font-size:14px;font-weight:850;border:1px solid var(--accent);transition:transform .2s,box-shadow .2s,background .2s}.navcta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #ff78492e;background:#ff8b63}.btn.secondary{background:#22262e;color:#f4f4f5;border-color:#393e49}.btn.secondary:hover{background:#2b303a}.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:white;font-size:20px}
+.hero{position:relative;overflow:hidden;padding:88px 0 74px}.hero:before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-360px;background:radial-gradient(circle,#ff78491d 0,transparent 68%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffad8e;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:900}.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(42px,6.1vw,76px);line-height:1.01;letter-spacing:-.075em;margin:23px 0 22px;font-weight:900;max-width:700px}h1 em{font-style:normal;color:var(--accent)}.hero-copy{font-size:17px;line-height:1.7;color:#b0b5bf;max-width:570px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 24px}.hero-foot{display:flex;align-items:center;gap:10px;color:#818894;font-size:12px}.live-dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px #82d8a815}.hero-visual{position:relative;min-width:0}.visual-glow{position:absolute;inset:10% 5%;background:#ff78491c;filter:blur(65px);border-radius:50%}.workspace{position:relative;background:linear-gradient(150deg,#242831,#171a20 72%);border:1px solid #3a3f4b;border-radius:26px;padding:15px;box-shadow:0 35px 100px #0008;transform:perspective(1200px) rotateY(-5deg) rotateX(2deg)}.windowbar{height:32px;display:flex;align-items:center;gap:6px;padding:0 5px 12px;border-bottom:1px solid #ffffff12}.windowbar i{width:7px;height:7px;border-radius:50%;background:#555b67}.windowbar span{margin-left:auto;font-size:9px;color:#747b88;letter-spacing:.1em}.workspace-body{display:grid;grid-template-columns:104px 1fr;gap:12px;padding-top:14px;min-height:325px}.mini-sidebar{background:#171a20;border:1px solid #ffffff0b;border-radius:13px;padding:12px 9px}.mini-logo{font-size:10px;font-weight:900;margin-bottom:20px}.mini-logo b{color:var(--accent)}.mini-item{font-size:8px;color:#7f8794;padding:8px 6px;border-radius:7px;margin:3px 0}.mini-item.active{color:#fff;background:#ff78491d}.mini-main{min-width:0}.mini-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.mini-title{font-size:13px;font-weight:850}.mini-status{font-size:8px;color:var(--green);background:#82d8a814;padding:5px 8px;border-radius:30px}.mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metric{padding:10px 8px;background:#ffffff06;border:1px solid #ffffff0c;border-radius:10px}.metric small{display:block;color:#7e8692;font-size:7px}.metric strong{display:block;font-size:15px;margin-top:3px}.preview-card{margin-top:10px;background:#f1eee9;color:#20232a;border-radius:12px;overflow:hidden;padding:11px}.preview-head{display:flex;align-items:center;justify-content:space-between;font-size:7px;color:#777}.preview-head b{color:#222;font-size:8px}.preview-hero{margin-top:10px;background:linear-gradient(120deg,#1d2732,#3a5360);height:105px;border-radius:8px;padding:13px;color:#fff;position:relative;overflow:hidden}.preview-hero:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #ffffff35;border-radius:50%;right:-10px;top:-30px;box-shadow:0 0 0 14px #ffffff0a,0 0 0 30px #ffffff08}.preview-hero small{font-size:7px;color:#c6d1d8}.preview-hero b{display:block;font-size:18px;line-height:1.05;max-width:150px;margin:7px 0}.preview-hero span{display:inline-block;font-size:7px;background:#ff9b72;color:#17191e;border-radius:4px;padding:4px 7px}.preview-lines{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}.preview-lines i{height:32px;border-radius:6px;background:#d9d6d0}.code-card{display:flex;gap:8px;align-items:center;margin-top:10px;padding:9px 10px;background:#11141a;border:1px solid #ffffff10;border-radius:10px}.code-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#ff78491b;color:var(--accent);font-size:12px}.code-card div{min-width:0}.code-card b{display:block;font-size:8px}.code-card small{font-size:7px;color:#858d99}.floating-tag{position:absolute;right:-17px;bottom:25px;padding:12px 14px;border:1px solid #424751;background:#1d2128;border-radius:14px;box-shadow:0 15px 40px #0008;font-size:10px;color:#dfe2e7}.floating-tag b{color:var(--green)}
+.trust{border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10;padding:23px 0}.trust-row{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}.trust-label{color:#7d8490;font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.tech-logos{display:flex;gap:26px;align-items:center;flex-wrap:wrap}.tech-logos span{font-size:13px;font-weight:850;color:#b7bdc7;letter-spacing:-.03em}.tech-logos span small{color:var(--accent);font-size:9px;margin-right:5px}
+.section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}.section-head h2{font-size:clamp(32px,4.2vw,49px);line-height:1.08;letter-spacing:-.065em;margin:13px 0 0;max-width:650px}.section-head p{color:var(--muted);max-width:360px;font-size:14px;margin:0}.showcase-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.showcase{background:linear-gradient(145deg,#1e222a,#171a20);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0;overflow:hidden}.showcase.large{grid-row:span 2}.showcase-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.showcase-top b{font-size:14px}.pill{font-size:9px;color:#ffb18e;border:1px solid #ff784944;background:#ff784911;border-radius:30px;padding:5px 8px}.mock-browser{background:#0e1014;border:1px solid #383d47;border-radius:15px;overflow:hidden}.mock-toolbar{height:29px;display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid #ffffff10}.mock-toolbar i{width:6px;height:6px;border-radius:50%;background:#626875}.mock-toolbar span{margin-left:auto;color:#68717e;font-size:7px}.mock-content{padding:17px;background:#e8e7e2;color:#23262b;min-height:225px}.mock-nav{display:flex;justify-content:space-between;font-size:8px;font-weight:900}.mock-nav b{color:#d25c3b}.mock-banner{margin-top:16px;background:linear-gradient(115deg,#273e48,#536c69);border-radius:10px;padding:22px;color:white;min-height:125px;position:relative;overflow:hidden}.mock-banner:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff40;border-radius:50%;right:-25px;top:-40px;box-shadow:0 0 0 17px #ffffff0a,0 0 0 36px #ffffff08}.mock-banner small{font-size:8px;letter-spacing:.1em;color:#d6e0dc}.mock-banner h3{font-size:26px;line-height:1.02;max-width:220px;margin:9px 0}.mock-banner span{font-size:8px;background:#ff9870;color:#1b2022;padding:6px 9px;border-radius:5px}.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}.mock-cards i{height:45px;border-radius:7px;background:#d2d1ca}.showcase-caption{color:#8e95a1;font-size:11px;margin:13px 0 0}.mini-showcase{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center}.phone{width:116px;margin:auto;background:#0d0f12;border:4px solid #343943;border-radius:19px;padding:7px;box-shadow:0 12px 35px #0008}.phone-screen{height:160px;background:#eeeae2;border-radius:11px;padding:9px;color:#24272c}.phone-screen b{font-size:7px}.phone-screen h4{font-size:13px;line-height:1.1;margin:15px 0 7px}.phone-screen p{font-size:6px;color:#6b7079}.phone-screen i{display:block;height:35px;background:linear-gradient(120deg,#d9a28d,#8c6260);border-radius:6px;margin-top:10px}.mini-info h3{font-size:16px;margin:0 0 6px}.mini-info p{font-size:11px;color:#9299a5;margin:0}.feature-list{display:grid;gap:10px}.feature-row{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #ffffff10}.feature-row:last-child{border:0}.feature-icon{flex:0 0 30px;height:30px;border-radius:9px;background:#ff78491b;color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:900}.feature-row b{display:block;font-size:12px}.feature-row small{display:block;color:#9299a5;font-size:10px;margin-top:3px}
+.tech-section{background:var(--bg2);border-top:1px solid #ffffff0a;border-bottom:1px solid #ffffff0a}.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tech-card{padding:23px;background:#1b1e25;border:1px solid #303540;border-radius:19px;min-height:165px}.tech-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.tech-mark{width:37px;height:37px;display:grid;place-items:center;background:#ff78491b;color:var(--accent);border-radius:12px;font-weight:900;font-size:13px}.tech-card small{font-size:9px;color:#78808c;letter-spacing:.1em;text-transform:uppercase}.tech-card h3{font-size:16px;margin:0 0 7px}.tech-card p{font-size:12px;color:#9da4af;margin:0;line-height:1.6}.stackline{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.stackline span{padding:7px 11px;background:#ffffff08;border:1px solid #ffffff13;border-radius:8px;font-size:10px;color:#c4c9d1}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:20px 18px;border:1px solid var(--line);background:#181b21;border-radius:18px;position:relative}.step-num{font-size:10px;color:var(--accent);font-weight:900;letter-spacing:.12em}.step h3{font-size:15px;margin:14px 0 7px}.step p{font-size:11px;color:#969daa;margin:0}.step:after{content:"↗";position:absolute;right:17px;top:17px;color:#59616d;font-size:13px}
+.order-section{background:radial-gradient(ellipse at 80% 10%,#ff784915,transparent 45%),#15171c;border-top:1px solid #ffffff0a}.order-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:45px;align-items:start}.order-intro h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.065em;margin:15px 0}.order-intro p{color:#9ea5b0;font-size:14px}.promise{display:grid;gap:12px;margin-top:27px}.promise div{display:flex;align-items:center;gap:10px;color:#c6cbd3;font-size:12px}.check{width:22px;height:22px;display:grid;place-items:center;background:#82d8a815;color:var(--green);border-radius:7px;font-size:11px}.form-card{padding:27px;background:#1b1e25;border:1px solid #383d47;border-radius:23px;box-shadow:0 25px 70px #0004}.form-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:20px}.form-head b{font-size:16px}.form-head span{font-size:9px;color:#9299a5}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:7px;margin-bottom:13px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#c2c7d0;font-weight:750}.field input,.field select,.field textarea{width:100%;min-height:48px;background:#111318;color:#f4f4f5;border:1px solid #353a44;border-radius:11px;padding:12px 13px;outline:none;font-size:13px}.field textarea{min-height:132px;resize:vertical;line-height:1.5}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ff78491c}.field input::placeholder,.field textarea::placeholder{color:#717987}.form-note{font-size:10px;color:#828a97;margin:12px 0 15px}.form-error{display:none;color:#ff9f91;font-size:11px;margin:8px 0}.form-success{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#82d8a811;border:1px solid #82d8a833;color:#c4f1d6;font-size:12px;overflow-wrap:anywhere}.form-success a{color:#fff;font-weight:850}.submit{width:100%;min-height:51px;border-radius:12px}.submit:disabled{opacity:.6;cursor:wait;transform:none}.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{background:#191c22;border:1px solid var(--line);border-radius:15px;padding:17px 18px}.faq summary{cursor:pointer;list-style:none;font-size:13px;font-weight:800}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--accent);font-size:17px}.faq details[open] summary:after{content:"−"}.faq p{color:#9da4af;font-size:12px;margin:12px 0 0}.footer{border-top:1px solid #ffffff10;padding:25px 0 35px;color:#747c88;font-size:11px}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer a{color:#aeb5bf;text-decoration:none}.footer-links{display:flex;gap:18px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){.hero{padding:66px 0 55px}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-visual{max-width:620px;width:100%;margin:auto}.workspace{transform:none}.showcase-grid{grid-template-columns:1fr 1fr}.showcase.large{grid-column:1/-1;grid-row:auto}.order-grid{grid-template-columns:1fr;gap:25px}.process{grid-template-columns:repeat(2,1fr)}.section{padding:76px 0}}
+@media(max-width:650px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:66px}.navcta{display:none}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#15171c;border-bottom:1px solid var(--line);padding:14px 18px 20px;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:12px 5px;border-bottom:1px solid #ffffff0b;font-size:14px}.hero{padding:51px 0 45px}h1{font-size:clamp(42px,12vw,59px)}.hero-copy{font-size:15px}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions .btn{width:100%}.workspace{padding:10px;border-radius:19px}.workspace-body{grid-template-columns:74px 1fr;min-height:260px;gap:8px}.mini-sidebar{padding:9px 6px}.mini-item{font-size:7px;padding:7px 4px}.mini-metrics{gap:4px}.metric{padding:7px 5px}.metric strong{font-size:12px}.preview-hero{height:88px}.preview-hero b{font-size:15px}.floating-tag{right:-5px;bottom:10px;font-size:8px}.trust-row{align-items:flex-start;flex-direction:column;gap:12px}.tech-logos{gap:14px}.tech-logos span{font-size:11px}.section{padding:62px 0}.section-head{display:block;margin-bottom:26px}.section-head p{margin-top:14px}.showcase-grid{grid-template-columns:1fr}.showcase.large{grid-column:auto}.showcase{padding:17px}.mock-content{padding:13px}.mock-banner{min-height:110px;padding:17px}.mock-banner h3{font-size:23px}.mini-showcase{grid-template-columns:105px 1fr}.phone{width:96px}.phone-screen{height:140px}.tech-grid{grid-template-columns:1fr}.tech-card{min-height:0;padding:19px}.process{grid-template-columns:1fr 1fr;gap:8px}.step{padding:16px 13px}.step h3{font-size:13px}.step p{font-size:10px}.order-intro h2{font-size:39px}.form-card{padding:19px;border-radius:18px}.form-grid{grid-template-columns:1fr;gap:0}.field.full{grid-column:auto}.faq{grid-template-columns:1fr}.footer-row{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-    <!-- ШАПКА -->
-    <header>
-        <div class="container header-inner">
-            <a class="logo" onclick="switchSection('home'); return false;">Vibe<span>Craft</span></a>
-            <button class="burger" type="button" aria-label="Открыть меню" aria-controls="navMenu" aria-expanded="false" onclick="toggleMenu()"><i class="fas fa-bars" aria-hidden="true"></i></button>
-            <nav class="nav-menu" id="navMenu">
-                <a class="nav-link" onclick="switchSection('home')">Главная</a>
-                <a class="nav-link" onclick="switchSection('news')">Новости</a>
-                <a class="nav-link" onclick="switchSection('order')">Заказать сайт</a>
-                                <a class="nav-link" onclick="switchSection('guides')">Гайды</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- ОСНОВНОЙ КОНТЕЙНЕР С РАЗДЕЛАМИ -->
-    <div class="section-container">
-        <!-- ГЛАВНАЯ -->
-        <section id="home-section" class="page-section active">
-            <div class="container">
-                <div class="hero-kicker">INDEPENDENT DIGITAL STUDIO · AI-ASSISTED</div>
-                <h1>VibeCraft — идеи, которым мы придаём форму.</h1>
-                <p class="hero-lead">Опишите задачу обычными словами. VibeCraft подготовит сайт, проверит его и откроет персональный предпросмотр — без долгой переписки и ожидания.</p>
-                <div class="hero-actions"><a class="btn btn-primary" onclick="switchSection('order')">Обсудить проект <i class="fas fa-arrow-up-right-from-square"></i></a><a class="btn btn-outline" onclick="switchSection('guides')">Как мы работаем</a></div>
-                <div class="hero-note">YOUR IDEA → AI BUILD → QUALITY CHECK → LIVE PREVIEW</div>
-                
-                <h2>Наш подход</h2>
-                <div class="cards-grid">
-                    <div class="card">
-                        <i class="fas fa-heart"></i>
-                        <h3>Понятно с первого шага</h3>
-                        <p>Опишите идею обычными словами — техническое задание не обязательно.</p>
-                    </div>
-                    <div class="card">
-                        <i class="fas fa-rocket"></i>
-                        <h3>AI-first workflow</h3>
-                        <p>ИИ собирает основу сайта, а автоматические проверки контролируют структуру, адаптивность и качество результата.</p>
-                    </div>
-                    <div class="card">
-                        <i class="fas fa-coins"></i>
-                        <h3>Вдумчиво к деталям</h3>
-                        <p>Не просто собираем страницу. Продумываем подачу, удобство, адаптивность и то, какое впечатление она оставляет.</p>
-                    </div>
-                </div>
-
-                <h2>Как работает VibeCraft</h2>
-                <div class="cards-grid"><div class="card"><h3>01 · Бриф</h3><p>Вы описываете задачу, формат и пожелания.</p></div><div class="card"><h3>02 · Сборка</h3><p>ИИ создаёт отдельную версию сайта и проверяет её.</p></div><div class="card"><h3>03 · Предпросмотр</h3><p>Вы получаете личную ссылку, смотрите сайт и сообщаете, что нужно поправить.</p></div></div>
-            </div>
-        </section>
-
-        <!-- НОВОСТИ -->
-        <section id="news-section" class="page-section">
-            <div class="container">
-                <h1>Новости и события</h1>
-                <div class="news-grid" id="newsGrid"><div class="news-item"><div class="news-title">Загружаем публикации…</div></div></div>
-            </div>
-        </section>
-
-        <!-- ЗАКАЗАТЬ САЙТ -->
-        <section id="order-section" class="page-section">
-            <div class="container">
-                <h1>Заказать сайт</h1>
-                <div style="max-width: 700px; margin: 0 auto;">
-                    <p style="text-align: center; margin-bottom: 30px;">Опишите сайт. Система поставит заказ в очередь, соберёт первую версию и откроет персональный предпросмотр. Целевой срок первой версии — до 24 часов после начала обработки.</p>
-                    
-                    <h3>Примеры цен</h3>
-                    <div class="cards-grid" style="margin: 20px 0;">
-                        <div class="card">
-                            <i class="fas fa-id-card"></i>
-                            <h4>Сайт-визитка</h4>
-                            <p>500–800 ₽</p>
-                        </div>
-                        <div class="card">
-                            <i class="fas fa-images"></i>
-                            <h4>Портфолио</h4>
-                            <p>1000–1500 ₽</p>
-                        </div>
-                        <div class="card">
-                            <i class="fas fa-gift"></i>
-                            <h4>Поздравление/приглашение</h4>
-                            <p>800–1200 ₽</p>
-                        </div>
-                    </div>
-
-                    <form id="contactForm">
-                        <div class="form-group"><select name="service" aria-label="Тип сайта" required><option value="Лендинг">Лендинг</option><option value="Сайт-визитка">Сайт-визитка</option><option value="Портфолио">Портфолио</option><option value="Интернет-магазин">Интернет-магазин (прототип)</option><option value="Другое">Другое</option></select></div>
-                        <div class="form-group"><select name="budget" aria-label="Бюджет"><option value="Не определён">Бюджет пока не определён</option><option value="До 1000 ₽">До 1000 ₽</option><option value="1000–3000 ₽">1000–3000 ₽</option><option value="3000–5000 ₽">3000–5000 ₽</option><option value="Более 5000 ₽">Более 5000 ₽</option></select></div>
-                        <div class="form-group">
-                            <input type="text" name="name" placeholder="Ваше имя" maxlength="100" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" name="email" placeholder="Ваш email" maxlength="180" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea name="prompt" id="prompt" rows="4" maxlength="5000" placeholder="Подробно опишите, какой сайт вам нужен (минимум 30 символов)" required></textarea>
-                            <div class="form-error" id="promptError">Промт должен содержать не менее 30 символов, не состоять из повторяющихся букв и содержать минимум 3 слова.</div>
-                        </div>
-                        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Не заполняйте это поле<input type="text" name="companyWebsite" id="companyWebsite" tabindex="-1" autocomplete="off"></label></div>
-                        <button type="submit" class="btn btn-primary" style="width:100%;" id="submitBtn">Отправить заявку</button>
-                        <div class="form-success" id="formSuccess">Заявка принята.</div>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ГАЙДЫ -->
-        <section id="guides-section" class="page-section">
-            <div class="container">
-                <h1>Гайды по заказу сайта</h1>
-                <p class="guide-intro" style="margin-bottom: 30px;">Чтобы сайт получился именно таким, как вы мечтаете, важно правильно описать свои пожелания. Мы подготовили простую инструкцию.</p>
-                
-                <div class="guide-step">
-                    <h3>Шаг 1. Определите цель сайта</h3>
-                    <p>Задайте себе вопросы:</p>
-                    <ul>
-                        <li><strong>Для чего нужен сайт?</strong> (личная страница, портфолио, приглашение на мероприятие)</li>
-                        <li><strong>Кто ваша аудитория?</strong> (друзья, потенциальные клиенты, родственники)</li>
-                        <li><strong>Какое главное действие должен совершить посетитель?</strong> (написать в Telegram, посмотреть фото, оставить заявку)</li>
-                    </ul>
-                </div>
-
-                <div class="guide-step">
-                    <h3>Шаг 2. Соберите референсы</h3>
-                    <p>Найдите 3-5 сайтов, которые вам нравятся. Обратите внимание на:</p>
-                    <ul>
-                        <li><strong>Цветовую гамму</strong> — какие цвета преобладают?</li>
-                        <li><strong>Расположение элементов</strong> — где меню, где текст, где картинки?</li>
-                        <li><strong>Шрифты</strong> — строгие или игривые?</li>
-                        <li><strong>Анимации</strong> — плавные или минималистичные?</li>
-                    </ul>
-                </div>
-
-                <div class="guide-step">
-                    <h3>Шаг 3. Напишите промт (описание)</h3>
-                    <p>Используйте схему:</p>
-                    <div class="guide-scheme">
-                        «Мне нужен [тип сайта] для [цель]. <br>
-                        Основные цвета: [цвета]. <br>
-                        Примерный стиль: [ссылки на референсы или описание]. <br>
-                        На главной должно быть: [список блоков]. <br>
-                        Важно, чтобы посетитель [действие].»
-                    </div>
-                </div>
-
-                <div class="guide-step">
-                    <h3>Шаг 4. Пример хорошего промта</h3>
-                    <div class="guide-scheme">
-                        «Хочу сайт-визитку для мамы-репетитора по английскому. <br>
-                        Цвета: спокойные, синий и белый. <br>
-                        Нравится дизайн сайта example.com — чисто, много воздуха. <br>
-                        На главной: фото, краткое описание, цены, форма связи. <br>
-                        Главное, чтобы было легко найти контакты.»
-                    </div>
-                    <p>Такой промт даёт нам полное понимание задачи.</p>
-                </div>
-
-                <div class="guide-step">
-                    <h3>Шаг 5. Проверьте себя</h3>
-                    <ul>
-                        <li>Длина описания — минимум 30 символов (иначе непонятно).</li>
-                        <li>Не пишите однотипные буквы (например, "ааааа").</li>
-                        <li>Старайтесь использовать разные слова.</li>
-                    </ul>
-                </div>
-
-                <p style="margin-top: 30px;">Следуя этим шагам, вы поможете нам воплотить вашу мечту в реальность!</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- ПОДВАЛ -->
-    <footer>
-        <div class="container">
-            © <span id="currentYear">2026</span> VibeCraft. Создаём сайты и цифровые проекты. <a href="admin.html" style="margin-left:12px;color:inherit;opacity:.65;text-decoration:none;">Панель управления</a>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-        // Переключение разделов
-        function switchSection(sectionId, updateHash = true) {
-            const allowedSections = ['home', 'news', 'order', 'guides'];
-            if (!allowedSections.includes(sectionId)) sectionId = 'home';
-
-            const targetSection = document.getElementById(sectionId + '-section');
-            if (!targetSection) return;
-
-            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-            targetSection.classList.add('active');
-            
-            // Подсветка активного пункта меню
-            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-            const activeLink = Array.from(document.querySelectorAll('.nav-link')).find(link => 
-                link.textContent.trim().toLowerCase() === 
-                (sectionId === 'home' ? 'главная' : 
-                 sectionId === 'news' ? 'новости' : 
-                 sectionId === 'order' ? 'заказать сайт' : 
-                 sectionId === 'vacancies' ? 'вакансии' : 'гайды')
-            );
-            if (activeLink) activeLink.classList.add('active');
-
-            // Закрываем мобильное меню, если открыто
-            document.getElementById('navMenu').classList.remove('show');
-            document.querySelector('.burger').setAttribute('aria-expanded', 'false');
-            document.querySelector('.burger').setAttribute('aria-label', 'Открыть меню');
-            
-            // Обновляем хэш
-            if (updateHash && window.location.hash !== '#' + sectionId) {
-                window.location.hash = sectionId;
-            }
-        }
-
-        // Мобильное меню
-        function toggleMenu() {
-            const menu = document.getElementById('navMenu');
-            const button = document.querySelector('.burger');
-            const open = menu.classList.toggle('show');
-            button.setAttribute('aria-expanded', String(open));
-            button.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-        }
-
-        // При загрузке и изменении адреса открываем корректный раздел.
-        window.addEventListener('load', function() {
-            const hash = window.location.hash.substring(1) || 'home';
-            switchSection(hash, false);
-        });
-
-        window.addEventListener('hashchange', function() {
-            switchSection(window.location.hash.substring(1), false);
-        });
-
-        const SUPABASE_URL = 'https://aikuhjxmcxstfanmxgot.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu';
-        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        const newsGrid = document.getElementById('newsGrid');
-        const safeText = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-        if (newsGrid) {
-            db.from('posts').select('title,excerpt,content,category,published_at,created_at')
-                .eq('status', 'published').order('published_at', { ascending: false }).limit(12)
-                .then(({ data, error }) => {
-                    if (error || !data || !data.length) {
-                        newsGrid.innerHTML = '<div class="news-item"><div class="news-title">Пока без новостей</div><p>Здесь появятся реальные обновления, новые работы и полезные материалы VibeCraft.</p></div>';
-                        return;
-                    }
-                    newsGrid.innerHTML = data.map(post => {
-                        const date = new Date(post.published_at || post.created_at).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
-                        return '<article class="news-item"><div class="news-date">' + safeText(date) + '</div><div class="news-title">' + safeText(post.title) + '</div><p>' + safeText(post.excerpt || post.content || '') + '</p></article>';
-                    }).join('');
-                });
-        }
-
-
-        // Заявки с сайта сохраняются в защищённой базе VibeCraft.
-        const form = document.getElementById('contactForm');
-        if (form) {
-            const promptInput = document.getElementById('prompt');
-            const promptError = document.getElementById('promptError');
-            const submitBtn = document.getElementById('submitBtn');
-            const formSuccess = document.getElementById('formSuccess');
-            form.addEventListener('submit', async function(e) {
-                e.preventDefault();
-                const name = form.elements.name.value.trim();
-                const email = form.elements.email.value.trim();
-                const details = promptInput.value.trim();
-                if (document.getElementById('companyWebsite').value) return;
-                if (name.length < 2 || details.length < 30 || details.split(/\s+/).length < 3 || /^(.)\1+$/.test(details)) {
-                    promptError.style.display = 'block';
-                    return;
-                }
-                promptError.style.display = 'none';
-                let lastSent = 0;
-                try { lastSent = Number(localStorage.getItem('vibecraft_last_order') || 0); } catch (_) {}
-                if (Date.now() - lastSent < 600000) {
-                    alert('Заявка уже отправлялась недавно. Попробуйте через 10 минут.');
-                    return;
-                }
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Отправляем…';
-                try {
-                    const service = form.elements.service.value;
-                    const budget = form.elements.budget.value;
-                    const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
-                    const token = Array.from(tokenBytes, b => b.toString(16).padStart(2, '0')).join('');
-                    const tokenDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
-                    const clientTokenHash = Array.from(new Uint8Array(tokenDigest), b => b.toString(16).padStart(2, '0')).join('');
-                    const { error } = await db.from('orders').insert({
-                        name, email, contact: email, service, budget,
-                        details, source: 'website', client_token_hash: clientTokenHash
-                    });
-                    if (error) throw error;
-                    try { localStorage.setItem('vibecraft_last_order', String(Date.now())); } catch (_) {}
-                    form.reset();
-                    const portalUrl = new URL('order.html', window.location.href);
-                    portalUrl.hash = token;
-                    formSuccess.innerHTML = 'Заявка принята и поставлена в очередь. Сохраните <a href="'+portalUrl.href+'" style="color:inherit;text-decoration:underline;font-weight:800">личную ссылку на заказ</a> — по ней появится статус и предпросмотр сайта. Ссылка действует 90 дней.';
-                    formSuccess.style.display = 'block';
-                } catch (_) {
-                    alert('Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.');
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Отправить заявку';
-                }
-            });
-        }
-
-    </script>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#top" aria-label="VibeCraft — на главную"><span class="brandmark">V</span>Vibe<span>Craft</span></a>
+<nav class="navlinks" id="navlinks" aria-label="Основная навигация"><a href="#work">Что создаём</a><a href="#technology">Технологии</a><a href="#process">Процесс</a><a href="#faq">Вопросы</a></nav>
+<a class="navcta" href="#order">Обсудить проект <span>↗</span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navlinks">☰</button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow">AI-assisted digital studio</div>
+<h1>Идея заслуживает <em>сильной</em> реализации.</h1>
+<p class="hero-copy">Создаём сайты и цифровые продукты, в которых дизайн, технологии и логика работают вместе. От первого описания до проверенной версии, которую можно открыть и протестировать.</p>
+<div class="hero-actions"><a class="btn" href="#order">Запустить свой проект <span>↗</span></a><a class="btn secondary" href="#work">Посмотреть возможности <span>↓</span></a></div>
+<div class="hero-foot"><span class="live-dot"></span> Заявка → разработка → проверка → личный предпросмотр</div>
+</div>
+<div class="hero-visual" aria-label="Демонстрация интерфейса цифрового продукта">
+<div class="visual-glow"></div><div class="workspace">
+<div class="windowbar"><i></i><i></i><i></i><span>VIBECRAFT / WORKSPACE</span></div>
+<div class="workspace-body"><aside class="mini-sidebar"><div class="mini-logo">VIBE<b>CRAFT</b></div><div class="mini-item active">◈ Обзор</div><div class="mini-item">▤ Проекты</div><div class="mini-item">⌘ Разработка</div><div class="mini-item">✓ Проверки</div><div class="mini-item">↗ Публикация</div></aside>
+<div class="mini-main"><div class="mini-top"><div class="mini-title">Рабочее пространство</div><div class="mini-status">● SYSTEM ONLINE</div></div>
+<div class="mini-metrics"><div class="metric"><small>ЭТАП</small><strong>03 / 04</strong></div><div class="metric"><small>КАЧЕСТВО</small><strong>QA</strong></div><div class="metric"><small>ФОРМАТ</small><strong>WEB</strong></div></div>
+<div class="preview-card"><div class="preview-head"><b>LIVE PREVIEW</b><span>RESPONSIVE VIEW</span></div><div class="preview-hero"><small>YOUR NEXT DIGITAL PRODUCT</small><b>Built around your idea.</b><span>Explore project ↗</span></div><div class="preview-lines"><i></i><i></i><i></i></div></div>
+<div class="code-card"><span class="code-icon">⌘</span><div><b>Quality checks passed</b><small>Layout · Links · Mobile · Accessibility</small></div></div>
+</div></div></div><div class="floating-tag"><b>✓</b> Проверка перед публикацией</div>
+</div>
+</div></section>
+<section class="trust"><div class="wrap trust-row"><div class="trust-label">Технологии в основе</div><div class="tech-logos"><span><small>01</small>HTML5</span><span><small>02</small>CSS3</span><span><small>03</small>JavaScript</span><span><small>04</small>Supabase</span><span><small>05</small>GitHub</span></div></div></section>
+<section class="section" id="work"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Beyond a simple website</div><h2>Не шаблон. Цифровой продукт с характером.</h2></div><p>Продумываем не только внешний вид. Важны сценарии, скорость, мобильный опыт и то, что человек сможет сделать на сайте.</p></div>
+<div class="showcase-grid">
+<article class="showcase large"><div class="showcase-top"><b>01 / Веб-дизайн и интерфейсы</b><span class="pill">DESIGN SYSTEM</span></div><div class="mock-browser"><div class="mock-toolbar"><i></i><i></i><i></i><span>PROJECT / HOMEPAGE</span></div><div class="mock-content"><div class="mock-nav"><span>STUDIO<b>.</b></span><span>ABOUT　 WORK　 CONTACT</span></div><div class="mock-banner"><small>MADE TO MOVE IDEAS FORWARD</small><h3>Make your next move.</h3><span>Explore the project ↗</span></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><p class="showcase-caption">Концептуальная демонстрация визуального направления, не опубликованный клиентский кейс.</p></article>
+<article class="showcase"><div class="showcase-top"><b>02 / Mobile-first</b><span class="pill">RESPONSIVE</span></div><div class="mini-showcase"><div class="phone"><div class="phone-screen"><b>YOUR BRAND</b><h4>Made for the small screen.</h4><p>Чистая структура. Удобное действие. Ничего лишнего.</p><i></i></div></div><div class="mini-info"><h3>Удобно с телефона</h3><p>Адаптируем сетки, меню, формы и интерактив под реальные размеры экранов.</p></div></div></article>
+<article class="showcase"><div class="showcase-top"><b>03 / Логика и интеграции</b><span class="pill">FUNCTIONAL</span></div><div class="feature-list"><div class="feature-row"><span class="feature-icon">↗</span><div><b>Формы и заявки</b><small>Передача данных и понятная обратная связь.</small></div></div><div class="feature-row"><span class="feature-icon">◈</span><div><b>База данных</b><small>Хранение и обработка данных через backend.</small></div></div><div class="feature-row"><span class="feature-icon">✓</span><div><b>Проверка результата</b><small>Ссылки, адаптивность и основные сценарии.</small></div></div></div></article>
+</div></div></section>
+<section class="section tech-section" id="technology"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Technology stack</div><h2>Технологии — не декорация. Они решают задачу.</h2></div><p>Подбираем инструменты под проект. Ниже — базовый стек, который уже используется в инфраструктуре VibeCraft.</p></div>
+<div class="tech-grid">
+<article class="tech-card"><div class="tech-card-head"><span class="tech-mark">HTML</span><small>01 / STRUCTURE</small></div><h3>Семантическая основа</h3><p>Чёткая структура страниц, доступная навигация, метаданные и корректное отображение контента.</p></article>
+<article class="tech-card"><div class="tech-card-head"><span class="tech-mark">CSS</span><small>02 / VISUALS</small></div><h3>Дизайн и адаптивность</h3><p>Собственная визуальная система, сетки, состояния элементов и интерфейс для мобильных устройств.</p></article>
+<article class="tech-card"><div class="tech-card-head"><span class="tech-mark">JS</span><small>03 / INTERACTION</small></div><h3>Интерактивная логика</h3><p>Валидация форм, динамические элементы и сценарии взаимодействия без тяжёлых библиотек.</p></article>
+<article class="tech-card"><div class="tech-card-head"><span class="tech-mark">DB</span><small>04 / BACKEND</small></div><h3>Supabase</h3><p>PostgreSQL, защищённые политики доступа и серверные функции для обработки заявок.</p></article>
+<article class="tech-card"><div class="tech-card-head"><span class="tech-mark">GH</span><small>05 / DELIVERY</small></div><h3>GitHub и публикация</h3><p>Версионирование кода, история изменений и публикация веб-проектов через GitHub Pages.</p></article>
+<article class="tech-card"><div class="tech-card-head"><span class="tech-mark">AI</span><small>06 / WORKFLOW</small></div><h3>AI-assisted production</h3><p>Помощь ИИ в анализе брифа, подготовке структуры, разработке и проверке. Итог проходит отдельный контроль.</p></article>
+</div>
+<div class="stackline"><span>Mobile-first</span><span>Vanilla JavaScript</span><span>PostgreSQL</span><span>Row Level Security</span><span>Edge Functions</span><span>Git version control</span><span>Responsive QA</span></div>
+</div></section>
+<section class="section" id="process"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Clear production pipeline</div><h2>От заявки до результата — прозрачно.</h2></div><p>У каждого заказа есть собственный статус и персональная страница. Не нужно гадать, что происходит с проектом.</p></div>
+<div class="process">
+<article class="step"><div class="step-num">STEP 01</div><h3>Разбираем задачу</h3><p>Изучаем идею, аудиторию, цель и ключевые сценарии. Если данных мало — задаём уточняющий вопрос.</p></article>
+<article class="step"><div class="step-num">STEP 02</div><h3>Создаём продукт</h3><p>Проектируем структуру и визуальный стиль, затем собираем индивидуальную реализацию.</p></article>
+<article class="step"><div class="step-num">STEP 03</div><h3>Проверяем</h3><p>Проводим базовый контроль кода, ссылок, адаптивности, доступности и заявленных функций.</p></article>
+<article class="step"><div class="step-num">STEP 04</div><h3>Показываем результат</h3><p>Публикуем предпросмотр в личном кабинете заказа. Вы можете открыть сайт и отправить замечания.</p></article>
+</div>
+</div></section>
+<section class="section order-section" id="order"><div class="wrap order-grid">
+<div class="order-intro"><div class="eyebrow">Start something good</div><h2>Расскажите, что хотите создать.</h2><p>Необязательно знать технические термины. Опишите идею обычными словами — мы поможем превратить её в понятный план.</p>
+<div class="promise"><div><span class="check">✓</span> Персональная ссылка со статусом заказа</div><div><span class="check">✓</span> Предпросмотр до финальной передачи</div><div><span class="check">✓</span> Возможность отправить уточнения</div><div><span class="check">✓</span> Без необходимости создавать аккаунт</div></div>
+</div>
+<div class="form-card"><div class="form-head"><b>Новая заявка</b><span>Обычно 2–3 минуты</span></div>
+<form id="contactForm" novalidate>
+<div class="form-grid">
+<div class="field"><label for="service">Что нужно создать</label><select id="service" name="service" required><option value="Лендинг">Лендинг</option><option value="Сайт-визитка">Сайт-визитка</option><option value="Портфолио">Портфолио</option><option value="Интернет-магазин">Интернет-магазин (прототип)</option><option value="Другое">Другое</option></select></div>
+<div class="field"><label for="budget">Бюджет</label><select id="budget" name="budget"><option value="Не определён">Пока не определён</option><option value="До 1000 ₽">До 1000 ₽</option><option value="1000–3000 ₽">1000–3000 ₽</option><option value="3000–5000 ₽">3000–5000 ₽</option><option value="Более 5000 ₽">Более 5000 ₽</option></select></div>
+<div class="field"><label for="name">Как к вам обращаться</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Ваше имя" required></div>
+<div class="field"><label for="email">Email для связи</label><input id="email" name="email" type="email" autocomplete="email" maxlength="180" placeholder="name@example.com" required></div>
+<div class="field full"><label for="prompt">Опишите идею</label><textarea id="prompt" name="prompt" maxlength="5000" minlength="30" placeholder="Для кого сайт, что на нём должно быть и какое действие должен совершить посетитель? Можно добавить ссылки на примеры." required></textarea><div class="form-error" id="promptError">Опишите задачу подробнее: минимум 30 символов и 3 слова.</div></div>
+</div>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Оставьте поле пустым<input type="text" name="companyWebsite" id="companyWebsite" tabindex="-1" autocomplete="off"></label></div>
+<p class="form-note">Отправляя заявку, вы соглашаетесь использовать указанный email только для связи по этому проекту. Не указывайте пароли, платёжные данные и другую секретную информацию.</p>
+<button class="btn submit" id="submitBtn" type="submit">Отправить заявку <span>↗</span></button>
+<div class="form-success" id="formSuccess" role="status" aria-live="polite"></div>
+</form></div>
+</div></section>
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A few details</div><h2>Коротко о главном.</h2></div><p>Мы стараемся заранее объяснять процесс и не обещать то, что ещё не проверено.</p></div>
+<div class="faq">
+<details><summary>Когда будет готов сайт?</summary><p>Ориентир первой версии — до 24 часов после принятия заявки в работу. Это целевой срок, а не безусловная гарантия: сложность задачи и очередь могут повлиять на время.</p></details>
+<details><summary>Как посмотреть результат?</summary><p>После отправки заявки появится персональная ссылка. На ней будут статус, сообщения и интерактивный предпросмотр, когда он будет готов.</p></details>
+<details><summary>Можно ли попросить изменения?</summary><p>Если для продолжения нужны уточнения, ответьте на сообщение в личном кабинете. Замечания по уже готовому сайту можно направить через контактный канал, который будет указан в вашем заказе.</p></details>
+<details><summary>Сайт сразу станет полноценным сервисом?</summary><p>Зависит от задачи. Статический сайт и frontend-прототип можно подготовить быстро. Оплата, авторизация, личные кабинеты и другие серверные функции требуют отдельной реализации и проверки.</p></details>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><div>© <span id="currentYear"></span> VibeCraft. Цифровые продукты с вниманием к деталям.</div><div class="footer-links"><a href="#technology">Технологии</a><a href="#order">Заявка</a><a href="admin.html" rel="nofollow">Управление</a></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+document.getElementById("currentYear").textContent=String(new Date().getFullYear());
+const menuToggle=document.getElementById("menuToggle");
+const navlinks=document.getElementById("navlinks");
+menuToggle.addEventListener("click",function(){const open=navlinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");menuToggle.textContent=open?"×":"☰";});
+navlinks.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){navlinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Открыть меню");menuToggle.textContent="☰";});});
+const SUPABASE_URL="https://aikuhjxmcxstfanmxgot.supabase.co";
+const SUPABASE_KEY="sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const form=document.getElementById("contactForm");
+const promptInput=document.getElementById("prompt");
+const promptError=document.getElementById("promptError");
+const submitBtn=document.getElementById("submitBtn");
+const formSuccess=document.getElementById("formSuccess");
+form.addEventListener("submit",async function(event){
+ event.preventDefault();
+ formSuccess.style.display="none";
+ const name=form.elements.name.value.trim();
+ const email=form.elements.email.value.trim();
+ const details=promptInput.value.trim();
+ const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+ if(document.getElementById("companyWebsite").value)return;
+ if(name.length<2||name.length>100||!emailOk||details.length<30||details.length>5000||details.split(/\s+/).filter(Boolean).length<3||/^(.)\1+$/.test(details)){
+  promptError.style.display="block";
+  if(name.length<2)form.elements.name.focus();else if(!emailOk)form.elements.email.focus();else promptInput.focus();
+  return;
+ }
+ promptError.style.display="none";
+ let lastSent=0;
+ try{lastSent=Number(localStorage.getItem("vibecraft_last_order")||0);}catch(_){}
+ if(Date.now()-lastSent<600000){formSuccess.textContent="Заявка уже отправлялась недавно. Попробуйте через 10 минут.";formSuccess.style.display="block";return;}
+ submitBtn.disabled=true;submitBtn.textContent="Отправляем заявку…";
+ try{
+  const service=form.elements.service.value;
+  const budget=form.elements.budget.value;
+  const bytes=crypto.getRandomValues(new Uint8Array(32));
+  const token=Array.from(bytes,function(b){return b.toString(16).padStart(2,"0");}).join("");
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));
+  const clientTokenHash=Array.from(new Uint8Array(digest),function(b){return b.toString(16).padStart(2,"0");}).join("");
+  const {error}=await db.from("orders").insert({name:name,email:email,contact:email,service:service,budget:budget,details:details,source:"website",client_token_hash:clientTokenHash});
+  if(error)throw error;
+  try{localStorage.setItem("vibecraft_last_order",String(Date.now()));}catch(_){}
+  form.reset();
+  const link=document.createElement("a");
+  link.href=new URL("order.html",window.location.href).href+"#"+token;
+  link.textContent="Открыть личную страницу заказа";
+  link.target="_blank";link.rel="noopener noreferrer";
+  formSuccess.replaceChildren(document.createTextNode("Заявка принята. Сохраните персональную ссылку — по ней появятся статус и предпросмотр. Ссылка действует 90 дней. "),link);
+  formSuccess.style.display="block";
+  formSuccess.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }catch(error){
+  console.error("VibeCraft order submission failed",error);
+  formSuccess.textContent="Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз. Если ошибка повторится, сообщите нам об этом.";
+  formSuccess.style.display="block";
+ }finally{submitBtn.disabled=false;submitBtn.innerHTML='Отправить заявку <span>↗</span>';}
+});
+</script>
 </body>
 </html>
