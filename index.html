@@ -107,7 +107,6 @@
 </div></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-row"><div>© <span id="currentYear"></span> VibeCraft. Цифровые продукты с вниманием к деталям.</div><div class="footer-links"><a href="#technology">Технологии</a><a href="#order">Заявка</a><a href="admin.html" rel="nofollow">Управление</a></div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 document.getElementById("currentYear").textContent=String(new Date().getFullYear());
@@ -117,7 +116,7 @@ menuToggle.addEventListener("click",function(){const open=navlinks.classList.tog
 navlinks.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){navlinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Открыть меню");menuToggle.textContent="☰";});});
 const SUPABASE_URL="https://aikuhjxmcxstfanmxgot.supabase.co";
 const SUPABASE_KEY="sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const form=document.getElementById("contactForm");
 const promptInput=document.getElementById("prompt");
 const promptError=document.getElementById("promptError");
@@ -148,8 +147,8 @@ form.addEventListener("submit",async function(event){
   const token=Array.from(bytes,function(b){return b.toString(16).padStart(2,"0");}).join("");
   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));
   const clientTokenHash=Array.from(new Uint8Array(digest),function(b){return b.toString(16).padStart(2,"0");}).join("");
-  const {error}=await db.from("orders").insert({name:name,email:email,contact:email,service:service,budget:budget,details:details,source:"website",client_token_hash:clientTokenHash});
-  if(error)throw error;
+  const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({name:name,email:email,contact:email,service:service,budget:budget,details:details,source:"website",client_token_hash:clientTokenHash}),cache:"no-store"});
+  if(!response.ok){let reason="Не удалось сохранить заявку.";try{const payload=await response.json();if(payload&&payload.code==="23505")reason="Такая заявка уже существует.";else if(payload&&payload.message&&/wait before submitting/i.test(payload.message))reason="Вы отправляли заявку недавно. Попробуйте через 10 минут.";}catch(_){}throw new Error(reason);}
   try{localStorage.setItem("vibecraft_last_order",String(Date.now()));}catch(_){}
   form.reset();
   const link=document.createElement("a");
@@ -161,7 +160,7 @@ form.addEventListener("submit",async function(event){
   formSuccess.scrollIntoView({behavior:"smooth",block:"nearest"});
  }catch(error){
   console.error("VibeCraft order submission failed",error);
-  formSuccess.textContent="Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз. Если ошибка повторится, сообщите нам об этом.";
+  formSuccess.textContent=(error&&error.message)||"Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.";
   formSuccess.style.display="block";
  }finally{submitBtn.disabled=false;submitBtn.innerHTML='Отправить заявку <span>↗</span>';}
 });
