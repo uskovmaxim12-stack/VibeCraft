@@ -27,7 +27,9 @@ create policy "managers delete applications" on public.applications for delete t
 
 drop policy if exists "team manages projects" on public.projects;
 create policy "team reads projects" on public.projects for select to authenticated using (private.is_vibecraft_team());
-create policy "managers manage projects" on public.projects for all to authenticated using (private.is_vibecraft_manager()) with check (private.is_vibecraft_manager());
+create policy "managers create projects" on public.projects for insert to authenticated with check (private.is_vibecraft_manager());
+create policy "managers update projects" on public.projects for update to authenticated using (private.is_vibecraft_manager()) with check (private.is_vibecraft_manager());
+create policy "managers delete projects" on public.projects for delete to authenticated using (private.is_vibecraft_manager());
 
 drop policy if exists "team manages tasks" on public.tasks;
 create policy "team reads tasks" on public.tasks for select to authenticated using (private.is_vibecraft_team());
