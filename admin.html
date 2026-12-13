@@ -86,9 +86,33 @@ async function session(){
   $('loginScreen').hidden=true;$('app').hidden=false;
   await load()
 }
-$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginError').style.display='none';let r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(r.error){err('Не удалось войти. Проверьте email и пароль.');return}await session()};
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault();$('loginBtn').disabled=true;$('loginError').style.display='none';
+  try{
+    const r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    if(r.error){err('Не удалось войти. Проверьте email и пароль.');return}
+    await session();
+  }catch(_){err('Не удалось связаться с сервером. Проверьте интернет и повторите попытку.')}
+  finally{$('loginBtn').disabled=false}
+};
 $('toggleSignup').onclick=()=>{$('signupForm').hidden=!$('signupForm').hidden;$('toggleSignup').textContent=$('signupForm').hidden?'Первый вход? Создать аккаунт':'Скрыть регистрацию'};
-$('signupForm').onsubmit=async e=>{e.preventDefault();$('signupBtn').disabled=true;$('loginError').style.display='none';const code=$('inviteCode').value.trim();sessionStorage.setItem('vibecraft_invite',code);let r=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value});$('signupBtn').disabled=false;if(r.error){sessionStorage.removeItem('vibecraft_invite');err('Не удалось создать аккаунт: '+r.error.message);return}if(r.data.session){let c=await db.rpc('claim_vibecraft_invite',{invite_code:code});if(c.error){err('Аккаунт создан, но приглашение не принято. Проверьте код.');return}sessionStorage.removeItem('vibecraft_invite');await session()}else{err('Аккаунт создан. Подтвердите email по ссылке из письма, затем войдите — приглашение будет применено автоматически.')}};
+$('signupForm').onsubmit=async e=>{
+  e.preventDefault();$('signupBtn').disabled=true;$('loginError').style.display='none';
+  const code=$('inviteCode').value.trim();
+  try{
+    sessionStorage.setItem('vibecraft_invite',code);
+    const r=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value});
+    if(r.error){sessionStorage.removeItem('vibecraft_invite');err('Не удалось создать аккаунт. Проверьте данные и попробуйте ещё раз.');return}
+    if(r.data.session){
+      const claim=await db.rpc('claim_vibecraft_invite',{invite_code:code});
+      if(claim.error){err('Аккаунт создан, но приглашение не принято. Проверьте код или срок его действия.');return}
+      sessionStorage.removeItem('vibecraft_invite');await session();
+    }else{
+      err('Аккаунт создан. Подтвердите email по ссылке из письма, затем войдите — приглашение будет применено автоматически.');
+    }
+  }catch(_){err('Не удалось завершить регистрацию. Проверьте соединение и повторите попытку.')}
+  finally{$('signupBtn').disabled=false}
+};
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
 async function load(){
   if(loading)return;
@@ -126,16 +150,21 @@ function renderCards(t,id,key){
 }
 $('nav').onclick=e=>{let b=e.target.closest('[data-view]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+b.dataset.view));let t={overview:['Обзор студии','Всё важное о работе команды — в одном месте.'],orders:['Заявки','Каждое обращение клиента — на виду.'],applications:['Кандидаты','Отклики и развитие команды.'],projects:['Проекты','От первого брифа до запуска.'],tasks:['Задачи','План команды и следующие действия.'],posts:['Контент','Новости и публикации VibeCraft.'],ai:['Управление с ИИ','Стратегия, аудит и управленческие решения.']}[b.dataset.view];$('pageTitle').textContent=t[0];$('pageSub').textContent=t[1]};
 document.addEventListener('click',e=>{let g=e.target.closest('[data-goto]');if(g){$('nav').querySelector('[data-view="'+g.dataset.goto+'"]').click();return}let d=e.target.closest('[data-detail]');if(d)detail(d.dataset.detail,d.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});
 document.addEventListener('change',async e=>{
   let x=e.target.closest('[data-status]');if(!x)return;
   const table=x.dataset.status,record=data[table].find(v=>v.id===x.dataset.id),previous=record?.status;
   x.disabled=true;
-  let payload={status:x.value,updated_at:new Date().toISOString()};
+  const payload={status:x.value,updated_at:new Date().toISOString()};
   if(table==='posts'&&x.value==='published')payload.published_at=new Date().toISOString();
-  const r=await db.from(table).update(payload).eq('id',x.dataset.id);
-  if(r.error){x.value=previous||'';x.disabled=false;toast('Нет прав или не удалось сохранить. Изменения не применены.');return}
-  if(record)record.status=x.value;
-  render();toast('Статус обновлён')
+  try{
+    const r=await db.from(table).update(payload).eq('id',x.dataset.id);
+    if(r.error)throw r.error;
+    if(record)record.status=x.value;
+    render();toast('Статус обновлён');
+  }catch(_){
+    x.value=previous||'';toast('Нет прав или соединения. Изменения не применены.');
+  }finally{x.disabled=false}
 });
 function detail(t,id){let x=data[t].find(v=>v.id===id);if(!x)return;$('modalTitle').textContent=(t==='orders'?'Заявка: ':'Отклик: ')+x.name;$('modalForm').innerHTML='<div class="field"><label>Описание</label><textarea readonly>'+esc(x.details||x.message||x.skills)+'</textarea></div><div class="field"><label>Контакты</label><input readonly value="'+esc([x.email,x.contact,x.phone,x.telegram].filter(Boolean).join(' · '))+'"></div><div class="field"><label>Внутренняя заметка</label><textarea id="note">'+esc(x.internal_note)+'</textarea></div><button type="button" class="btn" id="close">Закрыть</button> <button class="btn primary">Сохранить</button>';$('modal').classList.add('open');$('close').onclick=()=>$('modal').classList.remove('open');$('modalForm').onsubmit=async e=>{e.preventDefault();let r=await db.from(t).update({internal_note:$('note').value,updated_at:new Date().toISOString()}).eq('id',id);if(r.error){toast('Ошибка сохранения');return}x.internal_note=$('note').value;$('modal').classList.remove('open');toast('Заметка сохранена')}}
 function form(kind){
