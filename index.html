@@ -555,11 +555,11 @@
             <a class="logo" onclick="switchSection('home'); return false;">Vibe<span>Craft</span></a>
             <div class="burger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
             <nav class="nav-menu" id="navMenu">
-                <a class="nav-link" onclick="switchSection('home'); toggleMenu()">Главная</a>
-                <a class="nav-link" onclick="switchSection('news'); toggleMenu()">Новости</a>
-                <a class="nav-link" onclick="switchSection('order'); toggleMenu()">Заказать сайт</a>
-                <a class="nav-link" onclick="switchSection('vacancies'); toggleMenu()">Вакансии</a>
-                <a class="nav-link" onclick="switchSection('guides'); toggleMenu()">Гайды</a>
+                <a class="nav-link" onclick="switchSection('home)">Главная</a>
+                <a class="nav-link" onclick="switchSection('news)">Новости</a>
+                <a class="nav-link" onclick="switchSection('order)">Заказать сайт</a>
+                <a class="nav-link" onclick="switchSection('vacancies)">Вакансии</a>
+                <a class="nav-link" onclick="switchSection('guides)">Гайды</a>
             </nav>
         </div>
     </header>
@@ -625,24 +625,8 @@
                 <h1>Новости и события</h1>
                 <div class="news-grid">
                     <div class="news-item">
-                        <div class="news-date">25 февраля 2026</div>
-                        <div class="news-title">Запустили раздел с гайдами для заказчиков</div>
-                        <p>Теперь вы можете узнать, как правильно описать свои пожелания, чтобы сайт получился именно таким, как вы мечтаете. Переходите в раздел «Гайды» и следуйте инструкциям.</p>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">23 февраля 2026</div>
-                        <div class="news-title">В команде пополнение — промт-инженер Анна</div>
-                        <p>Теперь мы можем ещё точнее понимать ваши идеи и превращать их в точные промты для ИИ. Это ускорит разработку и улучшит результат.</p>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">20 февраля 2026</div>
-                        <div class="news-title">Открыт набор на вакансии копирайтера и дизайнера</div>
-                        <p>Мы растем и ищем талантливых людей. Подробности в разделе «Вакансии». Присылайте отклики!</p>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">10 февраля 2026</div>
-                        <div class="news-title">Сделали сайт для мамы-репетитора</div>
-                        <p>Новый проект в портфолио: личный сайт-визитка с ценами, отзывами и формой связи. Клиентка довольна!</p>
+                        <div class="news-title">Скоро здесь появятся новости VibeCraft</div>
+                        <p>Мы будем публиковать здесь реальные обновления студии, новые работы и важные объявления. Следите за обновлениями.</p>
                     </div>
                 </div>
             </div>
@@ -858,15 +842,21 @@
     <!-- ПОДВАЛ -->
     <footer>
         <div class="container">
-            © 2026 VibeCraft. Сделано с любовью двумя семиклассниками.
+            © 2026 VibeCraft. Создаём сайты и цифровые проекты.
         </div>
     </footer>
 
     <script>
         // Переключение разделов
-        function switchSection(sectionId) {
+        function switchSection(sectionId, updateHash = true) {
+            const allowedSections = ['home', 'news', 'order', 'vacancies', 'guides'];
+            if (!allowedSections.includes(sectionId)) sectionId = 'home';
+
+            const targetSection = document.getElementById(sectionId + '-section');
+            if (!targetSection) return;
+
             document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-            document.getElementById(sectionId + '-section').classList.add('active');
+            targetSection.classList.add('active');
             
             // Подсветка активного пункта меню
             document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
@@ -883,7 +873,9 @@
             document.getElementById('navMenu').classList.remove('show');
             
             // Обновляем хэш
-            window.location.hash = sectionId;
+            if (updateHash && window.location.hash !== '#' + sectionId) {
+                window.location.hash = sectionId;
+            }
         }
 
         // Мобильное меню
@@ -891,10 +883,14 @@
             document.getElementById('navMenu').classList.toggle('show');
         }
 
-        // При загрузке читаем хэш
+        // При загрузке и изменении адреса открываем корректный раздел.
         window.addEventListener('load', function() {
             const hash = window.location.hash.substring(1) || 'home';
-            switchSection(hash);
+            switchSection(hash, false);
+        });
+
+        window.addEventListener('hashchange', function() {
+            switchSection(window.location.hash.substring(1), false);
         });
 
         // Обработка формы заказа (защита от спама и проверка промта)
