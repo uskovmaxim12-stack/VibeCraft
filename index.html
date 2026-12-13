@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>VibeCraft — сайты для своих</title>
+    <meta name="description" content="VibeCraft — небольшая команда, которая помогает превращать идеи в современные сайты. Обсудим ваш проект и подберём решение.">
+    <meta name="theme-color" content="#F8FAFC">
+    <meta property="og:title" content="VibeCraft — сайты для своих">
+    <meta property="og:description" content="Создаём понятные и современные сайты для людей и небольших проектов.">
     <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -555,11 +559,11 @@
             <a class="logo" onclick="switchSection('home'); return false;">Vibe<span>Craft</span></a>
             <div class="burger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
             <nav class="nav-menu" id="navMenu">
-                <a class="nav-link" onclick="switchSection('home'); toggleMenu()">Главная</a>
-                <a class="nav-link" onclick="switchSection('news'); toggleMenu()">Новости</a>
-                <a class="nav-link" onclick="switchSection('order'); toggleMenu()">Заказать сайт</a>
-                <a class="nav-link" onclick="switchSection('vacancies'); toggleMenu()">Вакансии</a>
-                <a class="nav-link" onclick="switchSection('guides'); toggleMenu()">Гайды</a>
+                <a class="nav-link" onclick="switchSection('home')">Главная</a>
+                <a class="nav-link" onclick="switchSection('news')">Новости</a>
+                <a class="nav-link" onclick="switchSection('order')">Заказать сайт</a>
+                <a class="nav-link" onclick="switchSection('vacancies')">Вакансии</a>
+                <a class="nav-link" onclick="switchSection('guides')">Гайды</a>
             </nav>
         </div>
     </header>
@@ -623,28 +627,7 @@
         <section id="news-section" class="page-section">
             <div class="container">
                 <h1>Новости и события</h1>
-                <div class="news-grid">
-                    <div class="news-item">
-                        <div class="news-date">25 февраля 2026</div>
-                        <div class="news-title">Запустили раздел с гайдами для заказчиков</div>
-                        <p>Теперь вы можете узнать, как правильно описать свои пожелания, чтобы сайт получился именно таким, как вы мечтаете. Переходите в раздел «Гайды» и следуйте инструкциям.</p>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">23 февраля 2026</div>
-                        <div class="news-title">В команде пополнение — промт-инженер Анна</div>
-                        <p>Теперь мы можем ещё точнее понимать ваши идеи и превращать их в точные промты для ИИ. Это ускорит разработку и улучшит результат.</p>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">20 февраля 2026</div>
-                        <div class="news-title">Открыт набор на вакансии копирайтера и дизайнера</div>
-                        <p>Мы растем и ищем талантливых людей. Подробности в разделе «Вакансии». Присылайте отклики!</p>
-                    </div>
-                    <div class="news-item">
-                        <div class="news-date">10 февраля 2026</div>
-                        <div class="news-title">Сделали сайт для мамы-репетитора</div>
-                        <p>Новый проект в портфолио: личный сайт-визитка с ценами, отзывами и формой связи. Клиентка довольна!</p>
-                    </div>
-                </div>
+                <div class="news-grid" id="newsGrid"><div class="news-item"><div class="news-title">Загружаем публикации…</div></div></div>
             </div>
         </section>
 
@@ -674,18 +657,18 @@
                         </div>
                     </div>
 
-                    <form id="contactForm" action="https://formspree.io/f/mqedgvya" method="POST">
+                    <form id="contactForm">
                         <div class="form-group">
-                            <input type="text" name="name" placeholder="Ваше имя" required>
+                            <input type="text" name="name" placeholder="Ваше имя" maxlength="100" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" name="email" placeholder="Ваш email" required>
+                            <input type="email" name="email" placeholder="Ваш email" maxlength="180" required>
                         </div>
                         <div class="form-group">
-                            <textarea name="prompt" id="prompt" rows="4" placeholder="Подробно опишите, какой сайт вам нужен (минимум 30 символов)" required></textarea>
+                            <textarea name="prompt" id="prompt" rows="4" maxlength="5000" placeholder="Подробно опишите, какой сайт вам нужен (минимум 30 символов)" required></textarea>
                             <div class="form-error" id="promptError">Промт должен содержать не менее 30 символов, не состоять из повторяющихся букв и содержать минимум 3 слова.</div>
                         </div>
-                        <input type="hidden" name="_timestamp" id="timestamp" value="">
+                        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Не заполняйте это поле<input type="text" name="companyWebsite" id="companyWebsite" tabindex="-1" autocomplete="off"></label></div>
                         <button type="submit" class="btn btn-primary" style="width:100%;" id="submitBtn">Отправить заявку</button>
                         <div class="form-success" id="formSuccess">Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.</div>
                     </form>
@@ -828,23 +811,23 @@
                 
                 <div class="form-group">
                     <label for="name">Имя *</label>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" maxlength="100" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email">
+                    <input type="email" id="email" name="email" maxlength="180">
                 </div>
                 <div class="form-group">
                     <label for="phone">Телефон</label>
-                    <input type="tel" id="phone" name="phone">
+                    <input type="tel" id="phone" name="phone" maxlength="40">
                 </div>
                 <div class="form-group">
                     <label for="tg">Telegram username * (например @username)</label>
-                    <input type="text" id="tg" name="tg" required pattern="@[a-zA-Z0-9_]{5,}" title="Введите @ и от 5 символов">
+                    <input type="text" id="tg" name="tg" maxlength="40" required pattern="@[a-zA-Z0-9_]{5,}" title="Введите @ и от 5 символов">
                 </div>
                 <div class="form-group">
                     <label for="about">Расскажите о себе *</label>
-                    <textarea id="about" name="about" rows="4" required></textarea>
+                    <textarea id="about" name="about" rows="4" maxlength="3000" required></textarea>
                 </div>
                 <div class="form-group">
                     <label>Ваши навыки (выберите подходящие):</label>
@@ -858,15 +841,24 @@
     <!-- ПОДВАЛ -->
     <footer>
         <div class="container">
-            © 2026 VibeCraft. Сделано с любовью двумя семиклассниками.
+            © <span id="currentYear">2026</span> VibeCraft. Создаём сайты и цифровые проекты. <a href="admin.html" style="margin-left:12px;color:inherit;opacity:.65;text-decoration:none;">Командный вход</a>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
         // Переключение разделов
-        function switchSection(sectionId) {
+        function switchSection(sectionId, updateHash = true) {
+            const allowedSections = ['home', 'news', 'order', 'vacancies', 'guides'];
+            if (!allowedSections.includes(sectionId)) sectionId = 'home';
+
+            const targetSection = document.getElementById(sectionId + '-section');
+            if (!targetSection) return;
+
             document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-            document.getElementById(sectionId + '-section').classList.add('active');
+            targetSection.classList.add('active');
             
             // Подсветка активного пункта меню
             document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
@@ -883,7 +875,9 @@
             document.getElementById('navMenu').classList.remove('show');
             
             // Обновляем хэш
-            window.location.hash = sectionId;
+            if (updateHash && window.location.hash !== '#' + sectionId) {
+                window.location.hash = sectionId;
+            }
         }
 
         // Мобильное меню
@@ -891,149 +885,146 @@
             document.getElementById('navMenu').classList.toggle('show');
         }
 
-        // При загрузке читаем хэш
+        // При загрузке и изменении адреса открываем корректный раздел.
         window.addEventListener('load', function() {
             const hash = window.location.hash.substring(1) || 'home';
-            switchSection(hash);
+            switchSection(hash, false);
         });
 
-        // Обработка формы заказа (защита от спама и проверка промта)
+        window.addEventListener('hashchange', function() {
+            switchSection(window.location.hash.substring(1), false);
+        });
+
+        const SUPABASE_URL = 'https://aikuhjxmcxstfanmxgot.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu';
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const newsGrid = document.getElementById('newsGrid');
+        const safeText = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        if (newsGrid) {
+            db.from('posts').select('title,excerpt,content,category,published_at,created_at')
+                .eq('status', 'published').order('published_at', { ascending: false }).limit(12)
+                .then(({ data, error }) => {
+                    if (error || !data || !data.length) {
+                        newsGrid.innerHTML = '<div class="news-item"><div class="news-title">Пока без новостей</div><p>Здесь появятся реальные обновления, новые работы и полезные материалы VibeCraft.</p></div>';
+                        return;
+                    }
+                    newsGrid.innerHTML = data.map(post => {
+                        const date = new Date(post.published_at || post.created_at).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+                        return '<article class="news-item"><div class="news-date">' + safeText(date) + '</div><div class="news-title">' + safeText(post.title) + '</div><p>' + safeText(post.excerpt || post.content || '') + '</p></article>';
+                    }).join('');
+                });
+        }
+
+
+        // Заявки с сайта сохраняются в защищённой базе VibeCraft.
         const form = document.getElementById('contactForm');
         if (form) {
             const promptInput = document.getElementById('prompt');
             const promptError = document.getElementById('promptError');
             const submitBtn = document.getElementById('submitBtn');
             const formSuccess = document.getElementById('formSuccess');
-            const timestampInput = document.getElementById('timestamp');
-
-            function isValidPrompt(text) {
-                if (text.length < 30) return false;
-                const repeatRegex = /^(.)\1+$/;
-                if (repeatRegex.test(text)) return false;
-                const words = text.trim().split(/\s+/);
-                if (words.length < 3) return false;
-                return true;
-            }
-
-            function canSendForm() {
-                const lastSent = localStorage.getItem('lastFormSubmit');
-                if (!lastSent) return true;
-                const now = Date.now();
-                const diff = now - parseInt(lastSent, 10);
-                return diff > 600000; // 10 минут
-            }
-
-            form.addEventListener('submit', function(e) {
+            form.addEventListener('submit', async function(e) {
                 e.preventDefault();
-                if (!isValidPrompt(promptInput.value)) {
+                const name = form.elements.name.value.trim();
+                const email = form.elements.email.value.trim();
+                const details = promptInput.value.trim();
+                if (document.getElementById('companyWebsite').value) return;
+                if (details.length < 30 || details.split(/\s+/).length < 3 || /^(.)\1+$/.test(details)) {
                     promptError.style.display = 'block';
                     return;
-                } else {
-                    promptError.style.display = 'none';
                 }
-                if (!canSendForm()) {
-                    alert('Вы уже отправляли заявку недавно. Попробуйте через 10 минут.');
+                promptError.style.display = 'none';
+                const lastSent = Number(localStorage.getItem('vibecraft_last_order') || 0);
+                if (Date.now() - lastSent < 600000) {
+                    alert('Заявка уже отправлялась недавно. Попробуйте через 10 минут.');
                     return;
                 }
-                timestampInput.value = Date.now();
-                const formData = new FormData(form);
-                fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                })
-                .then(response => {
-                    if (response.ok) {
-                        localStorage.setItem('lastFormSubmit', Date.now());
-                        form.reset();
-                        formSuccess.style.display = 'block';
-                        submitBtn.disabled = true;
-                        setTimeout(() => {
-                            formSuccess.style.display = 'none';
-                            submitBtn.disabled = false;
-                        }, 5000);
-                    } else {
-                        alert('Ошибка при отправке. Попробуйте позже.');
-                    }
-                })
-                .catch(() => alert('Ошибка соединения.'));
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправляем…';
+                const result = await db.from('orders').insert({
+                    name: name,
+                    email: email,
+                    contact: email,
+                    service: 'Разработка сайта',
+                    details: details,
+                    source: 'website'
+                });
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить заявку';
+                if (result.error) {
+                    alert('Не удалось отправить заявку. Попробуйте ещё раз немного позже.');
+                    return;
+                }
+                localStorage.setItem('vibecraft_last_order', String(Date.now()));
+                form.reset();
+                formSuccess.style.display = 'block';
+                setTimeout(() => { formSuccess.style.display = 'none'; }, 6000);
             });
         }
 
-        // Модалка для отклика
+        // Отклики на вакансии теперь поступают в ту же рабочую систему.
         const modalOverlay = document.getElementById('modalOverlay');
         const modalTitle = document.getElementById('modalTitle');
         const vacancyField = document.getElementById('vacancyField');
         const skillsGroup = document.getElementById('skillsGroup');
         const responseForm = document.getElementById('responseForm');
-
         const skillsSet = {
-            'Копирайтер': [
-                'Написание текстов', 'Редактура', 'Креативность', 
-                'Английский язык', 'Работа с источниками', 'SEO-копирайтинг'
-            ],
-            'Графический дизайнер': [
-                'Figma', 'Photoshop', 'Illustrator', 
-                'Типографика', 'Веб-дизайн', 'Композиция'
-            ]
+            'Копирайтер': ['Написание текстов', 'Редактура', 'Креативность', 'Английский язык', 'Работа с источниками', 'SEO-копирайтинг'],
+            'Графический дизайнер': ['Figma', 'Photoshop', 'Illustrator', 'Типографика', 'Веб-дизайн', 'Композиция']
         };
-
         window.openModal = function(vacancy) {
             vacancyField.value = vacancy;
-            modalTitle.innerText = `Отклик на вакансию: ${vacancy}`;
-            
-            let skillsHtml = '';
-            const skills = skillsSet[vacancy] || [];
-            skills.forEach(skill => {
-                skillsHtml += `
-                    <label>
-                        <input type="checkbox" name="skills" value="${skill}"> ${skill}
-                    </label>
-                `;
+            modalTitle.innerText = 'Отклик на вакансию: ' + vacancy;
+            skillsGroup.innerHTML = '';
+            (skillsSet[vacancy] || []).forEach(skill => {
+                const label = document.createElement('label');
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.name = 'skills';
+                checkbox.value = skill;
+                label.appendChild(checkbox);
+                label.appendChild(document.createTextNode(' ' + skill));
+                skillsGroup.appendChild(label);
             });
-            skillsGroup.innerHTML = skillsHtml;
-            
             modalOverlay.style.display = 'flex';
             document.body.style.overflow = 'hidden';
         };
-
         window.closeModal = function() {
             modalOverlay.style.display = 'none';
             document.body.style.overflow = '';
             responseForm.reset();
         };
-
         modalOverlay.addEventListener('click', function(e) {
             if (e.target === modalOverlay) closeModal();
         });
-
-        responseForm.addEventListener('submit', function(e) {
+        responseForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-
-            const vacancy = vacancyField.value;
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
             const phone = document.getElementById('phone').value.trim();
-            const tg = document.getElementById('tg').value.trim();
-            const about = document.getElementById('about').value.trim();
-            
-            const checkboxes = document.querySelectorAll('input[name="skills"]:checked');
-            const skills = Array.from(checkboxes).map(cb => cb.value).join(', ');
-
-            let message = `🔔 *Новый отклик на вакансию:* ${vacancy}\n\n`;
-            message += `*Имя:* ${name}\n`;
-            if (email) message += `*Email:* ${email}\n`;
-            if (phone) message += `*Телефон:* ${phone}\n`;
-            message += `*Telegram:* ${tg}\n`;
-            message += `*О себе:* ${about}\n`;
-            message += `*Навыки:* ${skills || 'не указаны'}\n`;
-
-            const encodedMessage = encodeURIComponent(message);
-            const telegramUrl = `https://t.me/qwert755?text=${encodedMessage}`;
-
-            window.open(telegramUrl, '_blank');
+            const telegram = document.getElementById('tg').value.trim();
+            const message = document.getElementById('about').value.trim();
+            const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(x => x.value).join(', ');
+            const submit = responseForm.querySelector('button[type="submit"]');
+            submit.disabled = true;
+            submit.textContent = 'Отправляем…';
+            const result = await db.from('applications').insert({
+                name: name,
+                email: email || null,
+                phone: phone || null,
+                telegram: telegram,
+                role: vacancyField.value,
+                skills: skills,
+                message: message
+            });
+            submit.disabled = false;
+            submit.textContent = 'Отправить в Telegram';
+            if (result.error) {
+                alert('Не удалось отправить отклик. Попробуйте ещё раз.');
+                return;
+            }
             closeModal();
-            alert('Спасибо! Сообщение открыто в Telegram. Осталось только отправить его.');
+            alert('Спасибо! Отклик получен командой VibeCraft.');
         });
     </script>
 </body>
