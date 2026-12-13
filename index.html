@@ -152,10 +152,14 @@ form.addEventListener("submit",async function(event){
   try{localStorage.setItem("vibecraft_last_order",String(Date.now()));}catch(_){}
   form.reset();
   const link=document.createElement("a");
-  link.href=new URL("order.html",window.location.href).href+"#"+token;
+  const portalHref=new URL("order.html",window.location.href).href+"#"+token;
+  link.href=portalHref;
   link.textContent="Открыть личную страницу заказа";
   link.target="_blank";link.rel="noopener noreferrer";
-  formSuccess.replaceChildren(document.createTextNode("Заявка принята. Сохраните персональную ссылку — по ней появятся статус и предпросмотр. Ссылка действует 90 дней. "),link);
+  const copyButton=document.createElement("button");
+  copyButton.type="button";copyButton.className="btn secondary";copyButton.style.minHeight="38px";copyButton.style.margin="10px 0 0 8px";copyButton.style.fontSize="11px";copyButton.textContent="Скопировать ссылку";
+  copyButton.addEventListener("click",async function(){try{await navigator.clipboard.writeText(portalHref);copyButton.textContent="Скопировано ✓";}catch(_){copyButton.textContent="Скопируйте ссылку вручную";}});
+  formSuccess.replaceChildren(document.createTextNode("Заявка принята. Сохраните персональную ссылку — по ней появятся статус и предпросмотр. Ссылка действует 90 дней. "),link,document.createElement("br"),copyButton);
   formSuccess.style.display="block";
   formSuccess.scrollIntoView({behavior:"smooth",block:"nearest"});
  }catch(error){
