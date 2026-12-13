@@ -586,6 +586,25 @@
         footer { background:#121419; color:#858c98; border-top:1px solid #282c34; padding:24px 0; }
         footer a:hover { color:#ff9874!important; }
         #modalOverlay { background:rgba(0,0,0,.72); }
+        .burger { background:transparent; border:0; border-radius:12px; padding:9px 12px; min-width:44px; min-height:44px; }
+        .burger:focus-visible,.nav-link:focus-visible,.btn:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+        @media(max-width:600px) {
+            .container { padding-left:16px; padding-right:16px; }
+            header { padding:9px 0; }
+            .logo { font-size:1.55rem; }
+            .section-container { padding:20px 0 42px; }
+            .hero-actions { display:grid; grid-template-columns:1fr; }
+            .hero-actions .btn { width:100%; min-height:48px; }
+            .cards-grid,.team-grid,.vacancy-grid { grid-template-columns:1fr; gap:13px; }
+            .card,.team-card,.vacancy-card,.news-item,.guide-step { padding:20px; }
+            .form-group input,.form-group textarea,.form-group select { min-height:48px; font-size:16px; }
+            .form-group textarea { min-height:120px; }
+            .modal-overlay { align-items:flex-end; padding:0; }
+            .modal-content { border-radius:22px 22px 0 0; max-height:88dvh; padding:24px 18px calc(20px + env(safe-area-inset-bottom)); }
+            .modal-close { min-width:44px; min-height:44px; display:grid; place-items:center; }
+            .checkbox-group { grid-template-columns:1fr; }
+            .checkbox-group label { min-height:42px; }
+        }
         @media(max-width:768px) {
             #home-section .container { padding-top:25px; }
             #home-section .container:after { width:260px; height:260px; right:-80px; top:-30px; }
@@ -601,7 +620,7 @@
     <header>
         <div class="container header-inner">
             <a class="logo" onclick="switchSection('home'); return false;">Vibe<span>Craft</span></a>
-            <div class="burger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <button class="burger" type="button" aria-label="Открыть меню" aria-controls="navMenu" aria-expanded="false" onclick="toggleMenu()"><i class="fas fa-bars" aria-hidden="true"></i></button>
             <nav class="nav-menu" id="navMenu">
                 <a class="nav-link" onclick="switchSection('home')">Главная</a>
                 <a class="nav-link" onclick="switchSection('news')">Новости</a>
@@ -920,6 +939,8 @@
 
             // Закрываем мобильное меню, если открыто
             document.getElementById('navMenu').classList.remove('show');
+            document.querySelector('.burger').setAttribute('aria-expanded', 'false');
+            document.querySelector('.burger').setAttribute('aria-label', 'Открыть меню');
             
             // Обновляем хэш
             if (updateHash && window.location.hash !== '#' + sectionId) {
@@ -929,7 +950,11 @@
 
         // Мобильное меню
         function toggleMenu() {
-            document.getElementById('navMenu').classList.toggle('show');
+            const menu = document.getElementById('navMenu');
+            const button = document.querySelector('.burger');
+            const open = menu.classList.toggle('show');
+            button.setAttribute('aria-expanded', String(open));
+            button.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
         }
 
         // При загрузке и изменении адреса открываем корректный раздел.
@@ -976,36 +1001,34 @@
                 const email = form.elements.email.value.trim();
                 const details = promptInput.value.trim();
                 if (document.getElementById('companyWebsite').value) return;
-                if (details.length < 30 || details.split(/\s+/).length < 3 || /^(.)\1+$/.test(details)) {
+                if (name.length < 2 || details.length < 30 || details.split(/\s+/).length < 3 || /^(.)\1+$/.test(details)) {
                     promptError.style.display = 'block';
                     return;
                 }
                 promptError.style.display = 'none';
-                const lastSent = Number(localStorage.getItem('vibecraft_last_order') || 0);
+                let lastSent = 0;
+                try { lastSent = Number(localStorage.getItem('vibecraft_last_order') || 0); } catch (_) {}
                 if (Date.now() - lastSent < 600000) {
                     alert('Заявка уже отправлялась недавно. Попробуйте через 10 минут.');
                     return;
                 }
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Отправляем…';
-                const result = await db.from('orders').insert({
-                    name: name,
-                    email: email,
-                    contact: email,
-                    service: 'Разработка сайта',
-                    details: details,
-                    source: 'website'
-                });
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Отправить заявку';
-                if (result.error) {
-                    alert('Не удалось отправить заявку. Попробуйте ещё раз немного позже.');
-                    return;
+                try {
+                    const { error } = await db.from('orders').insert({
+                        name, email, contact: email, service: 'Разработка сайта',
+                        details, source: 'website'
+                    });
+                    if (error) throw error;
+                    try { localStorage.setItem('vibecraft_last_order', String(Date.now())); } catch (_) {}
+                    form.reset();
+                    formSuccess.style.display = 'block';
+                } catch (_) {
+                    alert('Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Отправить заявку';
                 }
-                localStorage.setItem('vibecraft_last_order', String(Date.now()));
-                form.reset();
-                formSuccess.style.display = 'block';
-                setTimeout(() => { formSuccess.style.display = 'none'; }, 6000);
             });
         }
 
@@ -1053,25 +1076,26 @@
             const message = document.getElementById('about').value.trim();
             const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(x => x.value).join(', ');
             const submit = responseForm.querySelector('button[type="submit"]');
-            submit.disabled = true;
-            submit.textContent = 'Отправляем…';
-            const result = await db.from('applications').insert({
-                name: name,
-                email: email || null,
-                phone: phone || null,
-                telegram: telegram,
-                role: vacancyField.value,
-                skills: skills,
-                message: message
-            });
-            submit.disabled = false;
-            submit.textContent = 'Отправить в Telegram';
-            if (result.error) {
-                alert('Не удалось отправить отклик. Попробуйте ещё раз.');
+            if (name.length < 2 || message.length < 5 || (!email && !phone && !telegram)) {
+                alert('Проверьте имя, описание и контакт для связи.');
                 return;
             }
-            closeModal();
-            alert('Спасибо! Отклик получен командой VibeCraft.');
+            submit.disabled = true;
+            submit.textContent = 'Отправляем…';
+            try {
+                const { error } = await db.from('applications').insert({
+                    name, email: email || null, phone: phone || null, telegram: telegram || null,
+                    role: vacancyField.value, skills, message
+                });
+                if (error) throw error;
+                closeModal();
+                alert('Спасибо! Отклик получен командой VibeCraft.');
+            } catch (_) {
+                alert('Не удалось отправить отклик. Проверьте соединение и попробуйте ещё раз.');
+            } finally {
+                submit.disabled = false;
+                submit.textContent = 'Отправить отклик';
+            }
         });
     </script>
 </body>
