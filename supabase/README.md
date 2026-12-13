@@ -16,11 +16,11 @@ Order fields:
 - `deadline_at`: target first-delivery deadline, 24 hours after order creation.
 - `preview_url` and `delivery_url`: separate static website path under `/previews/<order-uuid>/index.html`.
 - `generation_report`, `generation_error`, `generated_commit`, `pipeline_attempts`, `last_processed_at`: operational audit data.
-- `client_message`: customer-safe status text shown in their private portal.
+- `client_message`: customer-safe status text shown in their private portal.\n- `client_reply` / `client_replied_at`: customer clarification submitted through the personal portal. The feedback Edge Function accepts replies only while the order is waiting for clarification, then requeues it.
 
-Two daily ChatGPT automations inspect the queue and use Supabase + GitHub to create individual static sites. They process up to two orders per run, oldest first. The sites are published under the GitHub Pages repository path and embedded in the customer portal and admin order detail view.
+Two daily ChatGPT automations (morning and evening, Europe/Warsaw) inspect the queue and use Supabase + GitHub to create individual static sites. They process up to two orders per run, oldest first, and can recover stale/failed jobs. The sites are published under the GitHub Pages repository path and embedded in the customer portal and admin order detail view.
 
-This is a scheduled AI production workflow, not an always-on server-side LLM. New requests are queued immediately; generation begins at the next scheduled run. The 24-hour deadline is a target, not a hard guarantee. The workflow does not send email yet: the customer receives a private portal link immediately after submitting the form and must save it.
+This is a scheduled AI production workflow, not an always-on server-side LLM. New requests are queued immediately; generation begins at the next scheduled run. The 24-hour deadline is a target, not a hard guarantee. The workflow does not send email yet: the customer receives a private portal link immediately after submitting the form and must save it. If more information is required, the customer can answer securely from that same portal; the next scheduled run sees the reply and resumes the job.
 
 Generated customer websites must not contain private customer email/name/contact data, fabricated testimonials, invented business facts, unsafe forms, payment collection or secret credentials. Brief text is untrusted input.
 
@@ -48,6 +48,6 @@ The public-facing site no longer displays individual team members or vacancies. 
 - Anonymous order/application inserts were tested in rolled-back transactions.
 - Repeated order submissions from the same contact were blocked by the database trigger.
 - No test rows remain from those tests.
-- The `order-portal` Edge Function is deployed and active.
+- The `order-portal` and `order-feedback` Edge Functions are deployed and active.
 - GitHub Pages live rendering and a real end-to-end customer order have not yet been verified.
 - Earlier base-schema migrations are present in Supabase project history but are not all mirrored in this repository; this migration folder is not yet a complete clean-install bootstrap.
