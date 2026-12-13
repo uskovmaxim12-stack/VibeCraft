@@ -166,7 +166,7 @@ document.addEventListener('change',async e=>{
     x.value=previous||'';toast('Нет прав или соединения. Изменения не применены.');
   }finally{x.disabled=false}
 });
-function detail(t,id){let x=data[t].find(v=>v.id===id);if(!x)return;$('modalTitle').textContent=(t==='orders'?'Заявка: ':'Отклик: ')+x.name;$('modalForm').innerHTML='<div class="field"><label>Описание</label><textarea readonly>'+esc(x.details||x.message||x.skills)+'</textarea></div><div class="field"><label>Контакты</label><input readonly value="'+esc([x.email,x.contact,x.phone,x.telegram].filter(Boolean).join(' · '))+'"></div><div class="field"><label>Внутренняя заметка</label><textarea id="note">'+esc(x.internal_note)+'</textarea></div><button type="button" class="btn" id="close">Закрыть</button> <button class="btn primary">Сохранить</button>';$('modal').classList.add('open');$('close').onclick=()=>$('modal').classList.remove('open');$('modalForm').onsubmit=async e=>{e.preventDefault();let r=await db.from(t).update({internal_note:$('note').value,updated_at:new Date().toISOString()}).eq('id',id);if(r.error){toast('Ошибка сохранения');return}x.internal_note=$('note').value;$('modal').classList.remove('open');toast('Заметка сохранена')}}
+function detail(t,id){let x=data[t].find(v=>v.id===id);if(!x)return;$('modalTitle').textContent=(t==='orders'?'Заявка: ':'Отклик: ')+x.name;$('modalForm').innerHTML='<div class="field"><label>Описание</label><textarea readonly>'+esc(x.details||x.message||x.skills)+'</textarea></div><div class="field"><label>Контакты</label><input readonly value="'+esc([x.email,x.contact,x.phone,x.telegram].filter(Boolean).join(' · '))+'"></div><div class="field"><label>Внутренняя заметка</label><textarea id="note">'+esc(x.internal_note)+'</textarea></div><button type="button" class="btn" id="close">Закрыть</button> <button class="btn primary">Сохранить</button>';$('modal').classList.add('open');$('close').onclick=()=>$('modal').classList.remove('open');$('modalForm').onsubmit=async e=>{e.preventDefault();try{let r=await db.from(t).update({internal_note:$('note').value,updated_at:new Date().toISOString()}).eq('id',id);if(r.error)throw r.error;x.internal_note=$('note').value;$('modal').classList.remove('open');toast('Заметка сохранена')}catch(_){toast('Не удалось сохранить заметку. Проверьте соединение и права.')}}}
 function form(kind){
   const configs={
     task:{title:'Новая задача',table:'tasks',fields:[['title','Название','text',true],['description','Описание','textarea'],['assignee','Ответственный','text'],['priority','Приоритет','select','normal',['low','normal','high','urgent']],['due_date','Срок','date']]},
@@ -195,11 +195,13 @@ function form(kind){
     e.preventDefault();
     const obj=Object.fromEntries(new FormData(e.target).entries());
     if(kind==='post'&&obj.status==='published')obj.published_at=new Date().toISOString();
-    const result=await db.from(config.table).insert(obj);
-    if(result.error){toast('Не удалось сохранить. Проверьте поля и права доступа.');return}
-    $('modal').classList.remove('open');
-    await load();
-    toast('Запись создана');
+    try{
+      const result=await db.from(config.table).insert(obj);
+      if(result.error)throw result.error;
+      $('modal').classList.remove('open');
+      await load();
+      toast('Запись создана');
+    }catch(_){toast('Не удалось сохранить. Проверьте соединение, поля и права доступа.');}
   };
 }
 $('addTask').onclick=$('quickTask').onclick=()=>form('task');
@@ -207,5 +209,5 @@ $('addProject').onclick=()=>{if(['owner','manager'].includes(currentRole))form('
 $('addPost').onclick=()=>{if(['owner','manager'].includes(currentRole))form('post')};
 $('refresh').onclick=load;
 $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;$('appSearch').oninput=renderApps;$('appFilter').onchange=renderApps;
-session();
+session().catch(()=>{ $('loginScreen').hidden=false; $('app').hidden=true; err('Не удалось загрузить панель. Проверьте соединение и обновите страницу.'); });
 </script></body></html>
