@@ -627,12 +627,7 @@
         <section id="news-section" class="page-section">
             <div class="container">
                 <h1>Новости и события</h1>
-                <div class="news-grid">
-                    <div class="news-item">
-                        <div class="news-title">Скоро здесь появятся новости VibeCraft</div>
-                        <p>Мы будем публиковать здесь реальные обновления студии, новые работы и важные объявления. Следите за обновлениями.</p>
-                    </div>
-                </div>
+                <div class="news-grid" id="newsGrid"><div class="news-item"><div class="news-title">Загружаем публикации…</div></div></div>
             </div>
         </section>
 
@@ -903,6 +898,23 @@
         const SUPABASE_URL = 'https://aikuhjxmcxstfanmxgot.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu';
         const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const newsGrid = document.getElementById('newsGrid');
+        const safeText = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        if (newsGrid) {
+            db.from('posts').select('title,excerpt,content,category,published_at,created_at')
+                .eq('status', 'published').order('published_at', { ascending: false }).limit(12)
+                .then(({ data, error }) => {
+                    if (error || !data || !data.length) {
+                        newsGrid.innerHTML = '<div class="news-item"><div class="news-title">Пока без новостей</div><p>Здесь появятся реальные обновления, новые работы и полезные материалы VibeCraft.</p></div>';
+                        return;
+                    }
+                    newsGrid.innerHTML = data.map(post => {
+                        const date = new Date(post.published_at || post.created_at).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+                        return '<article class="news-item"><div class="news-date">' + safeText(date) + '</div><div class="news-title">' + safeText(post.title) + '</div><p>' + safeText(post.excerpt || post.content || '') + '</p></article>';
+                    }).join('');
+                });
+        }
+
 
         // Заявки с сайта сохраняются в защищённой базе VibeCraft.
         const form = document.getElementById('contactForm');
