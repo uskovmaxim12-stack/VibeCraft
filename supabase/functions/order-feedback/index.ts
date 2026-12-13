@@ -72,6 +72,9 @@ Deno.serve(async (req: Request) => {
         client_replied_at: now,
         client_message: "Ваше сообщение принято. Заказ возвращён в очередь на обработку.",
         pipeline_status: "queued",
+        pipeline_attempts: 0,
+        pipeline_started_at: null,
+        generation_error: null,
         status: "new",
         updated_at: now,
       })
