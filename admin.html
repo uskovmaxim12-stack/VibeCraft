@@ -80,6 +80,9 @@ async function session(){
   document.querySelectorAll('[data-view="orders"],[data-view="applications"],[data-view="posts"],[data-view="ai"]').forEach(x=>x.hidden=!manager);
   $('addProject').hidden=!manager;
   $('userName').textContent=m.data.display_name||u.email||'Команда';
+  $('sOrders').closest('.card').hidden=!manager;
+  $('sApps').closest('.card').hidden=!manager;
+  $('recent').closest('.card').hidden=!manager;
   $('loginScreen').hidden=true;$('app').hidden=false;
   await load()
 }
