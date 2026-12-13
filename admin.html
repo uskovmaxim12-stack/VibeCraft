@@ -135,15 +135,11 @@ function render(){
   $('sBuilding').textContent=orders.filter(x=>['analyzing','building','testing'].includes(x.pipeline_status)).length;
   $('sReady').textContent=orders.filter(x=>x.pipeline_status==='preview_ready').length;
   $('sDelivered').textContent=orders.filter(x=>x.pipeline_status==='delivered').length;
-  $('sProjects').textContent=data.projects.filter(x=>!['completed','paused'].includes(x.status)).length;
-  $('sTasks').textContent=data.tasks.filter(x=>x.status!=='done').length;
   $('recent').innerHTML=orders.slice(0,5).map(x=>'<div class="item"><div><b>'+esc(x.name)+'</b><small>'+esc(x.service||'Разработка сайта')+' · '+date(x.created_at)+'</small></div><span class="pill '+esc(x.pipeline_status)+'">'+esc(label(x.pipeline_status))+'</span></div>').join('')||'<div class="empty">Пока заказов нет.</div>';
   $('pipelineSummary').innerHTML=['queued','analyzing','building','testing','preview_ready','delivered','needs_info','blocked'].map(s=>'<div class="item"><b>'+esc(label(s))+'</b><span class="pill">'+orders.filter(x=>x.pipeline_status===s).length+'</span></div>').join('');
   renderOrders();renderApps();renderCards('projects','projectsGrid','title');renderCards('tasks','tasksGrid','title');renderCards('posts','postsGrid','title');
 }
-$('recent').innerHTML=data.orders.slice(0,5).map(x=>'<div class="item"><div><b>'+esc(x.name)+'</b><small>'+esc(x.service||'Разработка сайта')+' · '+date(x.created_at)+'</small></div><span class="pill '+x.status+'">'+label(x.status)+'</span></div>').join('')||'<div class="empty">Пока заявок нет.</div>';
-$('nextTasks').innerHTML=data.tasks.filter(x=>x.status!=='done').slice(0,5).map(x=>'<div class="item"><div><b>'+esc(x.title)+'</b><small>'+esc(x.assignee||'Без исполнителя')+'</small></div><span class="pill">'+label(x.status)+'</span></div>').join('')||'<div class="empty">Открытых задач нет.</div>';
-renderOrders();renderApps();renderCards('projects','projectsGrid','title');renderCards('tasks','tasksGrid','title');renderCards('posts','postsGrid','title')}
+
 function renderOrders(){
   let q=($('orderSearch').value||'').toLowerCase(),st=$('orderFilter').value;
   let a=data.orders.filter(x=>(!st||x.status===st)&&[x.name,x.email,x.details,x.contact].join(' ').toLowerCase().includes(q));
@@ -224,7 +220,7 @@ function form(kind){
     }catch(_){toast('Не удалось сохранить. Проверьте соединение, поля и права доступа.');}
   };
 }
-$('addTask').onclick=$('quickTask').onclick=()=>form('task');
+
 $('addProject').onclick=()=>{if(['owner','manager'].includes(currentRole))form('project')};
 $('addPost').onclick=()=>{if(['owner','manager'].includes(currentRole))form('post')};
 $('refresh').onclick=load;
