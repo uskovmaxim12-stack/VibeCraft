@@ -138,7 +138,41 @@ document.addEventListener('change',async e=>{
   render();toast('Статус обновлён')
 });
 function detail(t,id){let x=data[t].find(v=>v.id===id);if(!x)return;$('modalTitle').textContent=(t==='orders'?'Заявка: ':'Отклик: ')+x.name;$('modalForm').innerHTML='<div class="field"><label>Описание</label><textarea readonly>'+esc(x.details||x.message||x.skills)+'</textarea></div><div class="field"><label>Контакты</label><input readonly value="'+esc([x.email,x.contact,x.phone,x.telegram].filter(Boolean).join(' · '))+'"></div><div class="field"><label>Внутренняя заметка</label><textarea id="note">'+esc(x.internal_note)+'</textarea></div><button type="button" class="btn" id="close">Закрыть</button> <button class="btn primary">Сохранить</button>';$('modal').classList.add('open');$('close').onclick=()=>$('modal').classList.remove('open');$('modalForm').onsubmit=async e=>{e.preventDefault();let r=await db.from(t).update({internal_note:$('note').value,updated_at:new Date().toISOString()}).eq('id',id);if(r.error){toast('Ошибка сохранения');return}x.internal_note=$('note').value;$('modal').classList.remove('open');toast('Заметка сохранена')}}
-function form(kind){let c={task:{title:'Новая задача',table:'tasks',fields:[['title','Название','text',1],['description','Описание','textarea'],['assignee','Ответственный','text'],['priority','Приоритет','select','normal',['low','normal','high','urgent']],['due_date','Срок','date']]},project:{title:'Новый проект',table:'projects',fields:[['title','Название проекта','text',1],['client','Клиент','text'],['description','Описание','textarea'],['status','Этап','select','planning',['planning','design','development','review','completed','paused']],['deadline','Дедлайн','date'],['budget','Бюджет','text']]},post:{title:'Новая публикация',table:'posts',fields:[['title','Заголовок','text',1],['excerpt','Краткое описание','textarea'],['content','Текст','textarea'],['category','Категория','select','news',['news','guide','announcement']],['status','Статус','select','draft',['draft','published','archived']]} }[kind];$('modalTitle').textContent=c.title;$('modalForm').innerHTML=c.fields.map(f=>'<div class="field"><label>'+f[1]+'</label>'+(f[2]==='textarea'?'<textarea name="'+f[0]+'"></textarea></div>':f[2]==='select'?'<select name="'+f[0]+'">'+f[4].map(o=>'<option value="'+o+'" '+(o===f[3]?'selected':'')+'>'+label(o)+'</option>').join('')+'</select></div>':'<input name="'+f[0]+'" type="'+f[2]+'" '+(f[3]===1?'required':'')+'></div>')).join('')+'<button type="button" class="btn" id="cancel">Отмена</button> <button class="btn primary">Сохранить</button>';$('modal').classList.add('open');$('cancel').onclick=()=>$('modal').classList.remove('open');$('modalForm').onsubmit=async e=>{e.preventDefault();let obj=Object.fromEntries(new FormData(e.target).entries());if(kind==='post'&&obj.status==='published')obj.published_at=new Date().toISOString();let r=await db.from(c.table).insert(obj);if(r.error){toast('Ошибка: '+r.error.message);return}$('modal').classList.remove('open');await load();toast('Создано')}}
+function form(kind){
+  const configs={
+    task:{title:'Новая задача',table:'tasks',fields:[['title','Название','text',true],['description','Описание','textarea'],['assignee','Ответственный','text'],['priority','Приоритет','select','normal',['low','normal','high','urgent']],['due_date','Срок','date']]},
+    project:{title:'Новый проект',table:'projects',fields:[['title','Название проекта','text',true],['client','Клиент','text'],['description','Описание','textarea'],['status','Этап','select','planning',['planning','design','development','review','completed','paused']],['deadline','Дедлайн','date'],['budget','Бюджет','text']]},
+    post:{title:'Новая публикация',table:'posts',fields:[['title','Заголовок','text',true],['excerpt','Краткое описание','textarea'],['content','Текст','textarea'],['category','Категория','select','news',['news','guide','announcement']],['status','Статус','select','draft',['draft','published','archived']]]}
+  };
+  const config=configs[kind];
+  if(!config)return;
+  $('modalTitle').textContent=config.title;
+  const fields=config.fields.map(field=>{
+    const name=field[0],caption=field[1],type=field[2];
+    let control='';
+    if(type==='textarea'){
+      control='<textarea id="field-'+name+'" name="'+name+'"></textarea>';
+    }else if(type==='select'){
+      control='<select id="field-'+name+'" name="'+name+'">'+field[4].map(option=>'<option value="'+option+'" '+(option===field[3]?'selected':'')+'>'+label(option)+'</option>').join('')+'</select>';
+    }else{
+      control='<input id="field-'+name+'" name="'+name+'" type="'+type+'" '+(field[3]===true?'required':'')+'>';
+    }
+    return '<div class="field"><label for="field-'+name+'">'+caption+'</label>'+control+'</div>';
+  }).join('');
+  $('modalForm').innerHTML=fields+'<button type="button" class="btn" id="cancel">Отмена</button> <button class="btn primary" type="submit">Сохранить</button>';
+  $('modal').classList.add('open');
+  $('cancel').onclick=()=>$('modal').classList.remove('open');
+  $('modalForm').onsubmit=async e=>{
+    e.preventDefault();
+    const obj=Object.fromEntries(new FormData(e.target).entries());
+    if(kind==='post'&&obj.status==='published')obj.published_at=new Date().toISOString();
+    const result=await db.from(config.table).insert(obj);
+    if(result.error){toast('Не удалось сохранить. Проверьте поля и права доступа.');return}
+    $('modal').classList.remove('open');
+    await load();
+    toast('Запись создана');
+  };
+}
 $('addTask').onclick=$('quickTask').onclick=()=>form('task');
 $('addProject').onclick=()=>{if(['owner','manager'].includes(currentRole))form('project')};
 $('addPost').onclick=()=>{if(['owner','manager'].includes(currentRole))form('post')};
