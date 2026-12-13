@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>VibeCraft — сайты для своих</title>
-    <meta name="description" content="VibeCraft — небольшая команда, которая помогает превращать идеи в современные сайты. Обсудим ваш проект и подберём решение.">
+    <meta name="description" content="VibeCraft автоматически превращает описание вашей идеи в современный сайт: заявка, сборка, проверка и онлайн-предпросмотр.">
     <meta name="theme-color" content="#F8FAFC">
     <meta property="og:title" content="VibeCraft — сайты для своих">
     <meta property="og:description" content="Создаём понятные и современные сайты для людей и небольших проектов.">
@@ -625,8 +625,7 @@
                 <a class="nav-link" onclick="switchSection('home')">Главная</a>
                 <a class="nav-link" onclick="switchSection('news')">Новости</a>
                 <a class="nav-link" onclick="switchSection('order')">Заказать сайт</a>
-                <a class="nav-link" onclick="switchSection('vacancies')">Вакансии</a>
-                <a class="nav-link" onclick="switchSection('guides')">Гайды</a>
+                                <a class="nav-link" onclick="switchSection('guides')">Гайды</a>
             </nav>
         </div>
     </header>
@@ -638,32 +637,10 @@
             <div class="container">
                 <div class="hero-kicker">INDEPENDENT DIGITAL STUDIO · AI-ASSISTED</div>
                 <h1>VibeCraft — идеи, которым мы придаём форму.</h1>
-                <p class="hero-lead">Мы создаём сайты и цифровые продукты, соединяя человеческий вкус, современные технологии и вайб-кодинг. От первой идеи до готового результата — без лишней сложности.</p>
+                <p class="hero-lead">Опишите задачу обычными словами. VibeCraft подготовит сайт, проверит его и откроет персональный предпросмотр — без долгой переписки и ожидания.</p>
                 <div class="hero-actions"><a class="btn btn-primary" onclick="switchSection('order')">Обсудить проект <i class="fas fa-arrow-up-right-from-square"></i></a><a class="btn btn-outline" onclick="switchSection('guides')">Как мы работаем</a></div>
-                <div class="hero-note">SMALL TEAM. REAL IDEAS. THOUGHTFUL EXECUTION.</div>
+                <div class="hero-note">YOUR IDEA → AI BUILD → QUALITY CHECK → LIVE PREVIEW</div>
                 
-                <h2>Люди за кодом</h2>
-                <div class="team-grid">
-                    <div class="team-card">
-                        <div class="team-avatar"><i class="fas fa-user-astronaut"></i></div>
-                        <h3>Максим</h3>
-                        <div class="role">Вайб-кодер</div>
-                        <p>Собирает интерфейсы и превращает идеи в работающие веб-продукты. Использует ИИ для ускорения разработки и проверяет результат.</p>
-                    </div>
-                    <div class="team-card">
-                        <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
-                        <h3>Александр</h3>
-                        <div class="role">Рекламщик и переговорщик</div>
-                        <p>Общается с заказчиками, уточняет задачи и помогает проектам находить свою аудиторию.</p>
-                    </div>
-                    <div class="team-card">
-                        <div class="team-avatar"><i class="fas fa-user-pen"></i></div>
-                        <h3>Анна</h3>
-                        <div class="role">Промт-инженер</div>
-                        <p>Формулирует задачи для ИИ, помогает сохранять единый стиль и контролирует качество результата.</p>
-                    </div>
-                </div>
-
                 <h2>Наш подход</h2>
                 <div class="cards-grid">
                     <div class="card">
@@ -683,9 +660,8 @@
                     </div>
                 </div>
 
-                <h2>Мы ищем сотрудников</h2>
-                <p style="margin-bottom: 15px;">Нам нужны копирайтер и графический дизайнер. Если хотите работать в дружной команде — присоединяйтесь!</p>
-                <a class="btn btn-primary" onclick="switchSection('vacancies')">Подробнее о вакансиях</a>
+                <h2>Как работает VibeCraft</h2>
+                <div class="cards-grid"><div class="card"><h3>01 · Бриф</h3><p>Вы описываете задачу, формат и пожелания.</p></div><div class="card"><h3>02 · Сборка</h3><p>ИИ создаёт отдельную версию сайта и проверяет её.</p></div><div class="card"><h3>03 · Предпросмотр</h3><p>Вы получаете личную ссылку, смотрите сайт и сообщаете, что нужно поправить.</p></div></div>
             </div>
         </section>
 
@@ -702,7 +678,7 @@
             <div class="container">
                 <h1>Заказать сайт</h1>
                 <div style="max-width: 700px; margin: 0 auto;">
-                    <p style="text-align: center; margin-bottom: 30px;">Заполните форму, и мы свяжемся с вами в течение дня. Чем подробнее опишете идею, тем точнее будет результат.</p>
+                    <p style="text-align: center; margin-bottom: 30px;">Опишите сайт. Система поставит заказ в очередь, соберёт первую версию и откроет персональный предпросмотр. Целевой срок первой версии — до 24 часов после начала обработки.</p>
                     
                     <h3>Примеры цен</h3>
                     <div class="cards-grid" style="margin: 20px 0;">
@@ -724,6 +700,8 @@
                     </div>
 
                     <form id="contactForm">
+                        <div class="form-group"><select name="service" aria-label="Тип сайта" required><option value="Лендинг">Лендинг</option><option value="Сайт-визитка">Сайт-визитка</option><option value="Портфолио">Портфолио</option><option value="Интернет-магазин">Интернет-магазин (прототип)</option><option value="Другое">Другое</option></select></div>
+                        <div class="form-group"><select name="budget" aria-label="Бюджет"><option value="Не определён">Бюджет пока не определён</option><option value="До 1000 ₽">До 1000 ₽</option><option value="1000–3000 ₽">1000–3000 ₽</option><option value="3000–5000 ₽">3000–5000 ₽</option><option value="Более 5000 ₽">Более 5000 ₽</option></select></div>
                         <div class="form-group">
                             <input type="text" name="name" placeholder="Ваше имя" maxlength="100" required>
                         </div>
@@ -736,68 +714,8 @@
                         </div>
                         <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>Не заполняйте это поле<input type="text" name="companyWebsite" id="companyWebsite" tabindex="-1" autocomplete="off"></label></div>
                         <button type="submit" class="btn btn-primary" style="width:100%;" id="submitBtn">Отправить заявку</button>
-                        <div class="form-success" id="formSuccess">Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.</div>
+                        <div class="form-success" id="formSuccess">Заявка принята.</div>
                     </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ВАКАНСИИ -->
-        <section id="vacancies-section" class="page-section">
-            <div class="container">
-                <h1>Вакансии</h1>
-                <p style="text-align: center; margin-bottom: 30px;">Мы ищем талантливых людей, готовых развиваться вместе с нами. Откликайтесь, если чувствуете в себе силы!</p>
-                <div class="vacancy-grid">
-                    <!-- Копирайтер -->
-                    <div class="vacancy-card">
-                        <h3>Копирайтер</h3>
-                        <p class="vacancy-short">Удалённо, гибкий график, оплата за проект.</p>
-                        <details>
-                            <summary>Подробнее</summary>
-                            <div class="vacancy-details">
-                                <p><strong>Чем предстоит заниматься:</strong></p>
-                                <ul>
-                                    <li><i class="fas fa-check"></i> Написание текстов для сайтов-визиток</li>
-                                    <li><i class="fas fa-check"></i> Подготовка постов для соцсетей</li>
-                                    <li><i class="fas fa-check"></i> Редактура материалов</li>
-                                </ul>
-                                <p><strong>Требования:</strong></p>
-                                <ul>
-                                    <li><i class="fas fa-check"></i> Грамотный русский язык</li>
-                                    <li><i class="fas fa-check"></i> Опыт написания текстов (личный блог или проекты)</li>
-                                    <li><i class="fas fa-check"></i> Креативность и внимательность</li>
-                                    <li><i class="fas fa-check"></i> Знание английского будет плюсом</li>
-                                </ul>
-                                <p><strong>Мы предлагаем:</strong> интересные задачи, дружную команду, возможность роста, оплату по результатам собеседования.</p>
-                            </div>
-                        </details>
-                        <button class="btn-response" onclick="openModal('Копирайтер')">Откликнуться</button>
-                    </div>
-                    <!-- Графический дизайнер -->
-                    <div class="vacancy-card">
-                        <h3>Графический дизайнер</h3>
-                        <p class="vacancy-short">Удалённо, проектная занятость, интересные задачи.</p>
-                        <details>
-                            <summary>Подробнее</summary>
-                            <div class="vacancy-details">
-                                <p><strong>Чем предстоит заниматься:</strong></p>
-                                <ul>
-                                    <li><i class="fas fa-check"></i> Создание макетов сайтов (Figma)</li>
-                                    <li><i class="fas fa-check"></i> Разработка логотипов и фирменного стиля</li>
-                                    <li><i class="fas fa-check"></i> Подготовка полиграфии (при необходимости)</li>
-                                </ul>
-                                <p><strong>Требования:</strong></p>
-                                <ul>
-                                    <li><i class="fas fa-check"></i> Владение Figma, Photoshop/Illustrator</li>
-                                    <li><i class="fas fa-check"></i> Понимание композиции, цвета, типографики</li>
-                                    <li><i class="fas fa-check"></i> Наличие портфолио (даже небольшого)</li>
-                                    <li><i class="fas fa-check"></i> Приветствуется опыт в веб-дизайне</li>
-                                </ul>
-                                <p><strong>Мы предлагаем:</strong> удалённую работу, гибкий график, оплату по результатам собеседования, возможность реализовать свои идеи.</p>
-                            </div>
-                        </details>
-                        <button class="btn-response" onclick="openModal('Графический дизайнер')">Откликнуться</button>
-                    </div>
                 </div>
             </div>
         </section>
@@ -867,43 +785,6 @@
         </section>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ОТКЛИКА -->
-    <div class="modal-overlay" id="modalOverlay">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal()">&times;</span>
-            <h3 id="modalTitle">Отклик на вакансию</h3>
-            <form id="responseForm">
-                <input type="hidden" id="vacancyField" name="vacancy" value="">
-                
-                <div class="form-group">
-                    <label for="name">Имя *</label>
-                    <input type="text" id="name" name="name" maxlength="100" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" maxlength="180">
-                </div>
-                <div class="form-group">
-                    <label for="phone">Телефон</label>
-                    <input type="tel" id="phone" name="phone" maxlength="40">
-                </div>
-                <div class="form-group">
-                    <label for="tg">Telegram username * (например @username)</label>
-                    <input type="text" id="tg" name="tg" maxlength="40" required pattern="@[a-zA-Z0-9_]{5,}" title="Введите @ и от 5 символов">
-                </div>
-                <div class="form-group">
-                    <label for="about">Расскажите о себе *</label>
-                    <textarea id="about" name="about" rows="4" maxlength="3000" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Ваши навыки (выберите подходящие):</label>
-                    <div class="checkbox-group" id="skillsGroup"></div>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width:100%;">Отправить в Telegram</button>
-            </form>
-        </div>
-    </div>
-
     <!-- ПОДВАЛ -->
     <footer>
         <div class="container">
@@ -917,7 +798,7 @@
 
         // Переключение разделов
         function switchSection(sectionId, updateHash = true) {
-            const allowedSections = ['home', 'news', 'order', 'vacancies', 'guides'];
+            const allowedSections = ['home', 'news', 'order', 'guides'];
             if (!allowedSections.includes(sectionId)) sectionId = 'home';
 
             const targetSection = document.getElementById(sectionId + '-section');
@@ -1015,13 +896,22 @@
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Отправляем…';
                 try {
+                    const service = form.elements.service.value;
+                    const budget = form.elements.budget.value;
+                    const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
+                    const token = Array.from(tokenBytes, b => b.toString(16).padStart(2, '0')).join('');
+                    const tokenDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+                    const clientTokenHash = Array.from(new Uint8Array(tokenDigest), b => b.toString(16).padStart(2, '0')).join('');
                     const { error } = await db.from('orders').insert({
-                        name, email, contact: email, service: 'Разработка сайта',
-                        details, source: 'website'
+                        name, email, contact: email, service, budget,
+                        details, source: 'website', client_token_hash: clientTokenHash
                     });
                     if (error) throw error;
                     try { localStorage.setItem('vibecraft_last_order', String(Date.now())); } catch (_) {}
                     form.reset();
+                    const portalUrl = new URL('order.html', window.location.href);
+                    portalUrl.hash = token;
+                    formSuccess.innerHTML = 'Заявка принята и поставлена в очередь. Сохраните <a href="'+portalUrl.href+'" style="color:inherit;text-decoration:underline;font-weight:800">личную ссылку на заказ</a> — по ней появится статус и предпросмотр сайта. Ссылка действует 90 дней.';
                     formSuccess.style.display = 'block';
                 } catch (_) {
                     alert('Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.');
@@ -1032,71 +922,6 @@
             });
         }
 
-        // Отклики на вакансии теперь поступают в ту же рабочую систему.
-        const modalOverlay = document.getElementById('modalOverlay');
-        const modalTitle = document.getElementById('modalTitle');
-        const vacancyField = document.getElementById('vacancyField');
-        const skillsGroup = document.getElementById('skillsGroup');
-        const responseForm = document.getElementById('responseForm');
-        const skillsSet = {
-            'Копирайтер': ['Написание текстов', 'Редактура', 'Креативность', 'Английский язык', 'Работа с источниками', 'SEO-копирайтинг'],
-            'Графический дизайнер': ['Figma', 'Photoshop', 'Illustrator', 'Типографика', 'Веб-дизайн', 'Композиция']
-        };
-        window.openModal = function(vacancy) {
-            vacancyField.value = vacancy;
-            modalTitle.innerText = 'Отклик на вакансию: ' + vacancy;
-            skillsGroup.innerHTML = '';
-            (skillsSet[vacancy] || []).forEach(skill => {
-                const label = document.createElement('label');
-                const checkbox = document.createElement('input');
-                checkbox.type = 'checkbox';
-                checkbox.name = 'skills';
-                checkbox.value = skill;
-                label.appendChild(checkbox);
-                label.appendChild(document.createTextNode(' ' + skill));
-                skillsGroup.appendChild(label);
-            });
-            modalOverlay.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        };
-        window.closeModal = function() {
-            modalOverlay.style.display = 'none';
-            document.body.style.overflow = '';
-            responseForm.reset();
-        };
-        modalOverlay.addEventListener('click', function(e) {
-            if (e.target === modalOverlay) closeModal();
-        });
-        responseForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const telegram = document.getElementById('tg').value.trim();
-            const message = document.getElementById('about').value.trim();
-            const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(x => x.value).join(', ');
-            const submit = responseForm.querySelector('button[type="submit"]');
-            if (name.length < 2 || message.length < 5 || (!email && !phone && !telegram)) {
-                alert('Проверьте имя, описание и контакт для связи.');
-                return;
-            }
-            submit.disabled = true;
-            submit.textContent = 'Отправляем…';
-            try {
-                const { error } = await db.from('applications').insert({
-                    name, email: email || null, phone: phone || null, telegram: telegram || null,
-                    role: vacancyField.value, skills, message
-                });
-                if (error) throw error;
-                closeModal();
-                alert('Спасибо! Отклик получен командой VibeCraft.');
-            } catch (_) {
-                alert('Не удалось отправить отклик. Проверьте соединение и попробуйте ещё раз.');
-            } finally {
-                submit.disabled = false;
-                submit.textContent = 'Отправить отклик';
-            }
-        });
     </script>
 </body>
 </html>
