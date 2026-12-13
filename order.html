@@ -1,103 +1,105 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101114">
-<title>Мой заказ — VibeCraft</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><meta name="robots" content="noindex,nofollow">
+<title>Ваш проект — VibeCraft</title>
 <style>
-:root{color-scheme:dark;--bg:#101114;--panel:#191c22;--line:#2c3039;--muted:#9298a4;--text:#f4f5f7;--accent:#ff7849;--green:#73d6a0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#35221b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
-main{width:min(1080px,100%);margin:auto;padding:28px 18px 56px}.brand{font-size:21px;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--accent)}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.back{color:#d8dbe2;text-decoration:none;font-size:13px}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.045em;margin:0 0 10px}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#1d2027,#17191e);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
-.state{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:30px;background:#30251f;color:#ffb18e;font-size:12px;font-weight:800}.state.ready{background:#1d352b;color:#8ee0b2}
-.statusline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}.meta{font-size:13px;color:var(--muted)}.error{color:#ffaaa0;background:#332322;border:1px solid #68413c;padding:13px;border-radius:12px}
-iframe{width:100%;height:min(75vh,760px);min-height:500px;background:white;border:1px solid var(--line);border-radius:14px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;background:var(--accent);color:#17191e;text-decoration:none;font-weight:800;border:0;cursor:pointer}.btn.secondary{background:#252932;color:#f4f5f7;border:1px solid var(--line)}
-#previewPanel[hidden],#deliveryPanel[hidden],#errorPanel[hidden]{display:none}
-footer{color:#777e8b;font-size:12px;text-align:center;margin-top:28px}
-@media(max-width:600px){main{padding:18px 13px 36px}.panel{padding:17px;border-radius:16px}header{margin-bottom:26px}iframe{min-height:440px;height:68vh}.actions .btn{width:100%}}
+:root{color-scheme:dark;--bg:#101114;--panel:#1a1d23;--panel2:#22262e;--line:#303540;--text:#f4f4f5;--muted:#9ba2ae;--accent:#ff7849;--green:#82d8a8;--red:#ff9a91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#ff78491c,transparent 36%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}a{color:inherit}button,textarea{font:inherit}main{width:min(980px,100%);margin:auto;padding:26px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:54px}.brand{font-size:21px;font-weight:900;letter-spacing:-.06em;text-decoration:none}.brand span{color:var(--accent)}.back{color:#b6bdc8;font-size:12px;text-decoration:none}.back:hover{color:white}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;font-weight:900;color:#ffad8e}.eyebrow:before{content:"";display:inline-block;width:20px;height:1px;background:var(--accent);vertical-align:middle;margin-right:8px}h1{font-size:clamp(34px,6vw,54px);line-height:1.04;letter-spacing:-.07em;margin:15px 0 11px}.intro{color:var(--muted);max-width:620px;margin:0 0 28px}.panel{background:linear-gradient(145deg,#1d2027,#171a20);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:15px;box-shadow:0 18px 55px #0002}.status-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:30px;background:#ff78491b;color:#ffb18e;font-size:11px;font-weight:850}.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.badge.ready{background:#82d8a815;color:var(--green)}.meta{font-size:11px;color:#8f97a4}.status-title{font-size:22px;letter-spacing:-.04em;margin:18px 0 5px}.status-text{color:#b2b8c2;font-size:13px;margin:0;max-width:700px}.deadline{font-size:11px;color:#858d99;margin:15px 0 0}.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:25px}.progress-step{min-width:0}.progress-line{height:4px;background:#353a44;border-radius:20px;margin-bottom:9px;overflow:hidden}.progress-line span{display:block;height:100%;width:0;background:var(--accent);border-radius:20px}.progress-step.done .progress-line span,.progress-step.active .progress-line span{width:100%}.progress-step.done .progress-line span{background:var(--green)}.progress-step small{font-size:9px;color:#7f8794}.progress-step.active small{color:#ffc0a6}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}.panel-head h2{font-size:17px;margin:0;letter-spacing:-.03em}.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 15px;border-radius:11px;background:var(--accent);color:#17191e;text-decoration:none;font-size:12px;font-weight:850;border:1px solid var(--accent);cursor:pointer}.btn.secondary{background:#242831;border-color:#3a404b;color:#f3f4f6}.btn:disabled{opacity:.55;cursor:wait}iframe{display:block;width:100%;height:min(72vh,720px);min-height:440px;background:#fff;border:1px solid #3c424d;border-radius:13px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.muted{color:var(--muted)}#previewPanel[hidden],#deliveryPanel[hidden],#feedbackPanel[hidden],#errorPanel[hidden]{display:none}.feedback-copy{color:#a7aeb9;font-size:12px;margin:0 0 14px}.feedback textarea{width:100%;min-height:120px;padding:13px;background:#111318;color:white;border:1px solid #3a404b;border-radius:12px;resize:vertical;outline:none;font-size:13px}.feedback textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ff78491a}.feedback-status{font-size:11px;color:#9da5b1;min-height:18px;margin:10px 0 0}.delivery-link{display:inline-flex;margin-top:12px}.error{padding:14px;border:1px solid #74413c;background:#352321;color:#ffb4aa;border-radius:12px;font-size:12px}.foot{margin-top:24px;text-align:center;color:#727a86;font-size:10px}.foot a{color:#aab1bc;text-decoration:none}
+@media(max-width:600px){main{padding:18px 14px 40px}.top{margin-bottom:38px}.panel{padding:18px;border-radius:17px}.status-title{font-size:20px}.progress{gap:5px}.progress-step small{font-size:8px}.panel-head{display:block}.panel-head .btn{margin-top:12px}iframe{min-height:420px;height:68vh}.actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body><main>
-<header><a class="brand" href="./index.html" style="text-decoration:none;color:inherit">Vibe<span>Craft</span></a><a class="back" href="./index.html">На главную ↗</a></header>
-<h1>Ваш заказ</h1><p class="muted">Здесь отображается ход работы и появится интерактивный предпросмотр сайта.</p>
+<header class="top"><a class="brand" href="./index.html">Vibe<span>Craft</span></a><a class="back" href="./index.html">На главную ↗</a></header>
+<div class="eyebrow">Project workspace</div><h1>Ваш проект.</h1><p class="intro">Здесь собраны этапы работы, сообщения и интерактивный предпросмотр. Сохраните эту страницу — она открывает доступ к вашему заказу.</p>
 <section class="panel" id="statusPanel">
-  <div class="statusline"><span class="state" id="statusBadge">Загружаем статус…</span><span class="meta" id="orderDate"></span></div>
-  <h2 id="statusTitle" style="margin:0 0 7px;font-size:20px">Проверяем ссылку</h2>
-  <p class="muted" id="statusText" style="margin:0">Подключаемся к VibeCraft.</p>
-  <p class="meta" id="deadline"></p>
-</section>
+<div class="status-top"><span class="badge" id="statusBadge">Загружаем статус…</span><span class="meta" id="orderDate"></span></div>
+<h2 class="status-title" id="statusTitle">Проверяем ссылку</h2><p class="status-text" id="statusText">Подключаемся к VibeCraft.</p><p class="deadline" id="deadline"></p>
+<div class="progress" id="progress" aria-label="Этапы производства">
+<div class="progress-step" data-step="0"><div class="progress-line"><span></span></div><small>Анализ</small></div>
+<div class="progress-step" data-step="1"><div class="progress-line"><span></span></div><small>Разработка</small></div>
+<div class="progress-step" data-step="2"><div class="progress-line"><span></span></div><small>Проверка</small></div>
+<div class="progress-step" data-step="3"><div class="progress-line"><span></span></div><small>Результат</small></div>
+</div></section>
 <section class="panel" id="previewPanel" hidden>
-  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><div><h2 style="margin:0;font-size:19px">Предпросмотр сайта</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Это отдельная тестовая версия. Она ещё не заменяет ваш действующий сайт.</p></div><a class="btn secondary" id="openPreview" target="_blank" rel="noopener noreferrer">Открыть отдельно ↗</a></div>
-  <iframe id="previewFrame" title="Предпросмотр вашего сайта" loading="lazy" sandbox="allow-scripts allow-forms allow-popups"></iframe>
+<div class="panel-head"><div><h2>Интерактивный предпросмотр</h2><p>Откройте сайт и проверьте его на своём устройстве.</p></div><a class="btn secondary" id="openPreview" target="_blank" rel="noopener noreferrer">Открыть отдельно ↗</a></div>
+<iframe id="previewFrame" title="Предпросмотр вашего сайта" loading="lazy" sandbox="allow-scripts allow-forms allow-popups"></iframe>
 </section>
 <section class="panel" id="feedbackPanel" hidden>
-  <h2 style="margin-top:0;font-size:19px">Ответить на уточнение</h2>
-  <p class="muted" style="font-size:13px">Напишите ответ — он попадёт только в этот заказ, и сборка продолжится в следующем цикле.</p>
-  <form id="feedbackForm"><textarea id="feedbackText" maxlength="2000" minlength="10" required placeholder="Ваш ответ…" style="width:100%;min-height:120px;padding:13px;border-radius:12px;border:1px solid var(--line);background:#111318;color:var(--text);font:inherit"></textarea><div class="actions"><button class="btn" id="feedbackSubmit" type="submit">Отправить ответ</button></div><p class="meta" id="feedbackStatus"></p></form>
+<div class="panel-head"><div><h2>Нужно ваше уточнение</h2><p>Ответьте на вопрос, чтобы производство могло продолжиться.</p></div></div>
+<p class="feedback-copy">Ваш ответ будет прикреплён только к этому заказу.</p>
+<form class="feedback" id="feedbackForm"><textarea id="feedbackText" maxlength="2000" minlength="10" required placeholder="Напишите ответ…"></textarea><div class="actions"><button class="btn" id="feedbackSubmit" type="submit">Отправить ответ ↗</button></div><p class="feedback-status" id="feedbackStatus" aria-live="polite"></p></form>
 </section>
-<section class="panel" id="deliveryPanel" hidden><h2 style="margin-top:0">Готовый сайт</h2><p class="muted" id="deliveryText"></p><a class="btn" id="deliveryLink" target="_blank" rel="noopener noreferrer">Открыть готовый сайт ↗</a></section>
-<section class="panel" id="errorPanel" hidden><div class="error" id="errorText"></div><button class="btn secondary" id="retry" style="margin-top:14px">Повторить загрузку</button></section>
-<footer>Персональная ссылка защищена случайным секретным ключом. Не пересылайте её посторонним.</footer>
+<section class="panel" id="deliveryPanel" hidden><div class="panel-head"><div><h2>Финальная версия</h2><p id="deliveryText">Сайт опубликован.</p></div></div><a class="btn delivery-link" id="deliveryLink" target="_blank" rel="noopener noreferrer">Открыть готовый сайт ↗</a></section>
+<section class="panel" id="errorPanel" hidden><div class="error" id="errorText"></div><div class="actions"><button class="btn secondary" id="retry" type="button">Повторить загрузку</button></div></section>
+<footer class="foot">Персональная ссылка защищена случайным ключом. Не пересылайте её посторонним. <br><a href="./index.html">VibeCraft</a> · Персональная страница проекта</footer>
 </main>
 <script>
+"use strict";
 const FUNCTION_URL="https://aikuhjxmcxstfanmxgot.supabase.co/functions/v1/order-portal";
 const FEEDBACK_URL="https://aikuhjxmcxstfanmxgot.supabase.co/functions/v1/order-feedback";
-let currentToken="";
 const PUBLIC_KEY="sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu";
+const $=function(id){return document.getElementById(id);};
+let currentToken="";
 const statusMap={
- queued:["В очереди","Заявка получена. Система ожидает ближайший цикл обработки.","Заказ зарегистрирован."],
- analyzing:["Изучаем задачу","Разбираем требования и планируем структуру сайта.","Подготовка проекта."],
- building:["Создаём сайт","Собираем страницы, дизайн и адаптивную версию.","Идёт разработка."],
- testing:["Проверяем сайт","Проверяем ссылки, формы, мобильную версию и ошибки.","Контроль качества."],
- preview_ready:["Предпросмотр готов","Первая версия сайта доступна ниже. Посмотрите её и сохраните ссылку.","Можно проверить результат."],
- delivered:["Сайт готов","Работа завершена. Ниже доступна финальная версия.","Готово."],
- needs_info:["Нужно уточнение","Для продолжения не хватает информации. Следите за сообщением VibeCraft.","Ожидаем уточнение."],
- blocked:["Нужна дополнительная проверка","Автоматическая сборка остановлена, чтобы не выдавать некорректный результат.","Требуется проверка."]
+ queued:["В очереди","Заявка получена. Система ожидает ближайший цикл обработки.",0],
+ analyzing:["Изучаем задачу","Разбираем требования и планируем структуру сайта.",0],
+ building:["Создаём сайт","Собираем страницы, дизайн и адаптивную версию.",1],
+ testing:["Проверяем результат","Проверяем структуру, ссылки, мобильную версию и основные сценарии.",2],
+ preview_ready:["Предпросмотр готов","Первая версия доступна ниже. Посмотрите результат.",3],
+ delivered:["Сайт готов","Работа завершена. Ниже доступна опубликованная версия.",3],
+ needs_info:["Нужно уточнение","Для продолжения не хватает информации. Ответьте на вопрос ниже.",0],
+ blocked:["Нужна дополнительная проверка","Автоматическая сборка остановлена, чтобы не выдавать некорректный результат.",0]
 };
-const $=id=>document.getElementById(id);
-function showError(message){$("errorPanel").hidden=false;$("errorText").textContent=message}
-function validPreview(url){return typeof url==="string"&&/^https:\/\/uskovmaxim12-stack\.github\.io\/VibeCraft\/previews\/[0-9a-f-]{36}\/index\.html$/i.test(url)}
+function showError(message){$("errorPanel").hidden=false;$("errorText").textContent=message;}
+function validPreview(url){return typeof url==="string"&&/^https:\/\/uskovmaxim12-stack\.github\.io\/VibeCraft\/previews\/[0-9a-f-]{36}\/index\.html$/i.test(url);}
+function updateProgress(status){
+ const info=statusMap[status]||statusMap.queued;
+ const active=info[2];
+ document.querySelectorAll(".progress-step").forEach(function(node,index){
+  node.classList.toggle("done",index<active||(status==="delivered"));
+  node.classList.toggle("active",index===active&&status!=="delivered");
+ });
+}
 async function load(){
-  $("errorPanel").hidden=true;$("statusTitle").textContent="Загружаем заказ…";
-  const token=location.hash.slice(1).trim().toLowerCase();
-  currentToken=token;
-  if(!/^[a-f0-9]{64}$/.test(token)){showError("В ссылке отсутствует ключ доступа. Откройте полную персональную ссылку из формы заказа.");return}
-  try{
-    const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({token}),cache:"no-store"});
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"Не удалось загрузить заказ.");
-    const [label,title,description]=statusMap[data.pipeline_status]||["В обработке","Статус обновляется","Пожалуйста, зайдите позже."];
-    $("statusBadge").textContent=label;$("statusBadge").classList.toggle("ready",["preview_ready","delivered"].includes(data.pipeline_status));
-    $("statusTitle").textContent=title;$("statusText").textContent=data.message||description;
-    $("orderDate").textContent=data.created_at?"Создан: "+new Date(data.created_at).toLocaleString("ru-RU"):"";
-    $("deadline").textContent=data.deadline_at?"Целевой срок первой версии: "+new Date(data.deadline_at).toLocaleString("ru-RU"):"";
-    if(validPreview(data.preview_url)){
-      $("previewPanel").hidden=false;$("previewFrame").src=data.preview_url;$("openPreview").href=data.preview_url;
-    }else{$("previewPanel").hidden=true;$("previewFrame").removeAttribute("src")}
-    $("feedbackPanel").hidden=data.pipeline_status!=="needs_info";
-    if(data.delivery_url&&validPreview(data.delivery_url)){
-      $("deliveryPanel").hidden=false;$("deliveryLink").href=data.delivery_url;
-      $("deliveryText").textContent="Финальная версия опубликована.";
-    }
-  }catch(e){showError(e.message||"Временная ошибка. Попробуйте ещё раз.")}
+ $("errorPanel").hidden=true;$("previewPanel").hidden=true;$("deliveryPanel").hidden=true;$("feedbackPanel").hidden=true;
+ $("previewFrame").removeAttribute("src");$("statusTitle").textContent="Загружаем заказ…";
+ const token=location.hash.slice(1).trim().toLowerCase();currentToken=token;
+ if(!/^[a-f0-9]{64}$/.test(token)){showError("В ссылке отсутствует ключ доступа. Откройте полную персональную ссылку из формы заказа.");return;}
+ try{
+  const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({token:token}),cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Не удалось загрузить заказ.");
+  const status=data.pipeline_status||"queued";const info=statusMap[status]||statusMap.queued;
+  $("statusBadge").textContent=info[0];$("statusBadge").classList.toggle("ready",["preview_ready","delivered"].includes(status));
+  $("statusTitle").textContent=info[0];$("statusText").textContent=data.message||info[1];
+  $("orderDate").textContent=data.created_at?"Создан: "+new Date(data.created_at).toLocaleString("ru-RU"):"";
+  $("deadline").textContent=data.deadline_at?"Целевой срок первой версии: "+new Date(data.deadline_at).toLocaleString("ru-RU"):"";
+  updateProgress(status);
+  if(validPreview(data.preview_url)){
+   $("previewPanel").hidden=false;$("previewFrame").src=data.preview_url;$("openPreview").href=data.preview_url;
+  }
+  $("feedbackPanel").hidden=status!=="needs_info";
+  if(status==="delivered"&&validPreview(data.delivery_url)){
+   $("deliveryPanel").hidden=false;$("deliveryLink").href=data.delivery_url;
+  }
+ }catch(error){showError(error.message||"Временная ошибка. Попробуйте ещё раз.");}
 }
 $("retry").addEventListener("click",load);
-$("feedbackForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const message=$("feedbackText").value.trim();
-  if(message.length<10||message.length>2000){$("feedbackStatus").textContent="Ответ должен содержать от 10 до 2000 символов.";return}
-  $("feedbackSubmit").disabled=true;$("feedbackStatus").textContent="Отправляем…";
-  try{
-    const response=await fetch(FEEDBACK_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({token:currentToken,message}),cache:"no-store"});
-    const result=await response.json();
-    if(!response.ok)throw new Error(result.error||"Не удалось отправить ответ.");
-    $("feedbackText").value="";$("feedbackStatus").textContent=result.message||"Ответ принят.";
-    await load();
-  }catch(error){$("feedbackStatus").textContent=error.message||"Ошибка отправки."}
-  finally{$("feedbackSubmit").disabled=false}
+$("feedbackForm").addEventListener("submit",async function(event){
+ event.preventDefault();const message=$("feedbackText").value.trim();
+ if(message.length<10||message.length>2000){$("feedbackStatus").textContent="Ответ должен содержать от 10 до 2000 символов.";return;}
+ $("feedbackSubmit").disabled=true;$("feedbackStatus").textContent="Отправляем…";
+ try{
+  const response=await fetch(FEEDBACK_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({token:currentToken,message:message}),cache:"no-store"});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||"Не удалось отправить ответ.");
+  $("feedbackText").value="";$("feedbackStatus").textContent=result.message||"Ответ принят.";
+  await load();
+ }catch(error){$("feedbackStatus").textContent=error.message||"Ошибка отправки.";}
+ finally{$("feedbackSubmit").disabled=false;}
 });
 load();
-</script></body></html>
+</script>
+</body></html>
