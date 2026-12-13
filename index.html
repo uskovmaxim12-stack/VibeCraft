@@ -23,13 +23,13 @@
         }
 
         :root {
-            --bg: #F8FAFC;
-            --accent: #F97316;
-            --text-dark: #1E293B;
-            --text-light: #64748B;
-            --card-bg: #FFFFFF;
-            --shadow: 0 10px 30px rgba(0,0,0,0.05);
-            --shadow-hover: 0 20px 40px rgba(0,0,0,0.1);
+            --bg: #0E1014;
+            --accent: #FF7849;
+            --text-dark: #F2F4F7;
+            --text-light: #A0A6B2;
+            --card-bg: #191C22;
+            --shadow: 0 14px 36px rgba(0,0,0,0.22);
+            --shadow-hover: 0 22px 48px rgba(0,0,0,0.36);
         }
 
         body {
@@ -95,7 +95,7 @@
 
         /* ========== ШАПКА С МЕНЮ-БУРГЕРОМ ========== */
         header {
-            background-color: rgba(255,255,255,0.9);
+            background-color: rgba(16,18,23,0.88);
             backdrop-filter: blur(8px);
             position: sticky;
             top: 0;
@@ -164,7 +164,7 @@
                 display: none;
                 flex-direction: column;
                 width: 100%;
-                background: white;
+                background: #191C22;
                 padding: 20px;
                 border-radius: 20px;
                 box-shadow: var(--shadow);
@@ -262,7 +262,7 @@
             width: 120px;
             height: 120px;
             border-radius: 50%;
-            background: #ffedd5;
+            background: #33241F;
             margin: 0 auto 15px;
             display: flex;
             align-items: center;
@@ -550,6 +550,50 @@
             .vacancy-grid { grid-template-columns: 1fr; }
             .modal-content { padding: 20px; }
         }
+
+        /* VibeCraft visual refresh */
+        body { background:var(--bg); color:var(--text-dark); }
+        header { border-bottom:1px solid rgba(255,255,255,.07); box-shadow:0 8px 30px rgba(0,0,0,.18); }
+        .logo { letter-spacing:-.06em; }
+        .nav-link { color:#c7cbd3; }
+        .nav-link.active { border-bottom-color:var(--accent); }
+        .section-container { padding:34px 0 70px; }
+        .page-section h1 { letter-spacing:-.045em; }
+        .page-section h2 { font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-.035em; margin:34px 0 14px; }
+        #home-section .container { position:relative; padding-top:45px; }
+        #home-section .container:after { content:""; position:absolute; z-index:-1; width:440px; height:440px; right:-120px; top:-80px; border-radius:50%; background:radial-gradient(circle,rgba(255,120,73,.16),transparent 68%); pointer-events:none; }
+        .hero-kicker { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(255,120,73,.32); color:#ff9b78; background:rgba(255,120,73,.08); border-radius:40px; padding:8px 13px; font-size:10px; font-weight:800; letter-spacing:.14em; margin-bottom:20px; }
+        #home-section h1 { max-width:900px; font-size:clamp(2.6rem,6.8vw,5.3rem); line-height:1.04; letter-spacing:-.065em; margin-bottom:20px; background:linear-gradient(110deg,#fff 5%,#f3d9ce 62%,#ff8b61 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .hero-lead { max-width:700px; font-size:clamp(1rem,2vw,1.22rem)!important; color:#aeb4bf; line-height:1.75; margin-bottom:24px!important; }
+        .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:17px; }
+        .hero-actions .btn { padding:13px 22px; }
+        .hero-note { color:#747b87; font-size:9px; font-weight:800; letter-spacing:.19em; margin:0 0 48px; }
+        .btn-primary { background:linear-gradient(135deg,#ff9169,#ff6d43); color:#191b20; box-shadow:0 8px 26px rgba(255,120,73,.2); font-weight:800; }
+        .btn-primary:hover { background:#ff9b78; }
+        .btn-outline { color:#e7e9ed; border:1px solid #41454f; }
+        .btn-outline:hover { color:#17191e; border-color:var(--accent); }
+        .team-grid,.cards-grid { gap:16px; margin:24px 0 50px; }
+        .team-card,.card { background:linear-gradient(145deg,#1d2027,#17191e); border:1px solid #2b2f38; border-radius:22px; box-shadow:var(--shadow); }
+        .team-card { padding:28px 22px; }
+        .team-card:hover,.card:hover { border-color:#4b3932; transform:translateY(-5px); }
+        .team-avatar { background:linear-gradient(145deg,#3b2922,#241e1c); color:#ff946e; border:1px solid rgba(255,120,73,.18); }
+        .team-card .role { color:#ff9874; font-size:.88rem; }
+        .team-card p,.card p { color:#a3a9b4; }
+        .card i { color:#ff8b63; }
+        .form-group input,.form-group textarea,.form-group select { background:#171a20!important; color:#f2f4f7!important; border:1px solid #343943!important; border-radius:12px!important; }
+        .form-group input::placeholder,.form-group textarea::placeholder { color:#747b87; }
+        .news-item,.vacancy-card,.guide-step { background:#191c22; border:1px solid #2b2f38; border-radius:18px; }
+        footer { background:#121419; color:#858c98; border-top:1px solid #282c34; padding:24px 0; }
+        footer a:hover { color:#ff9874!important; }
+        #modalOverlay { background:rgba(0,0,0,.72); }
+        @media(max-width:768px) {
+            #home-section .container { padding-top:25px; }
+            #home-section .container:after { width:260px; height:260px; right:-80px; top:-30px; }
+            .hero-note { margin-bottom:32px; }
+            .nav-menu { background:#191c22; border:1px solid #2b2f38; }
+            .nav-link { color:#e5e7eb; }
+        }
+
     </style>
 </head>
 <body>
@@ -573,47 +617,50 @@
         <!-- ГЛАВНАЯ -->
         <section id="home-section" class="page-section active">
             <div class="container">
-                <h1>VibeCraft — сайты для своих</h1>
-                <p style="font-size: 1.2rem; margin-bottom: 20px;">Мы — команда энтузиастов, которые создают красивые и понятные сайты для обычных людей. Помогаем воплотить мечты в реальность с помощью современных технологий и душевного подхода.</p>
+                <div class="hero-kicker">INDEPENDENT DIGITAL STUDIO · AI-ASSISTED</div>
+                <h1>VibeCraft — идеи, которым мы придаём форму.</h1>
+                <p class="hero-lead">Мы создаём сайты и цифровые продукты, соединяя человеческий вкус, современные технологии и вайб-кодинг. От первой идеи до готового результата — без лишней сложности.</p>
+                <div class="hero-actions"><a class="btn btn-primary" onclick="switchSection('order')">Обсудить проект <i class="fas fa-arrow-up-right-from-square"></i></a><a class="btn btn-outline" onclick="switchSection('guides')">Как мы работаем</a></div>
+                <div class="hero-note">SMALL TEAM. REAL IDEAS. THOUGHTFUL EXECUTION.</div>
                 
-                <h2>Наша команда</h2>
+                <h2>Люди за кодом</h2>
                 <div class="team-grid">
                     <div class="team-card">
                         <div class="team-avatar"><i class="fas fa-user-astronaut"></i></div>
                         <h3>Максим</h3>
                         <div class="role">Вайб-кодер</div>
-                        <p>Превращает картинки в код с помощью ИИ. Отвечает за красоту, технологии и чистоту кода.</p>
+                        <p>Собирает интерфейсы и превращает идеи в работающие веб-продукты. Использует ИИ для ускорения разработки и проверяет результат.</p>
                     </div>
                     <div class="team-card">
                         <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
                         <h3>Александр</h3>
                         <div class="role">Рекламщик и переговорщик</div>
-                        <p>Находит общий язык с заказчиками, ведёт проекты и рассказывает миру о наших работах.</p>
+                        <p>Общается с заказчиками, уточняет задачи и помогает проектам находить свою аудиторию.</p>
                     </div>
                     <div class="team-card">
                         <div class="team-avatar"><i class="fas fa-user-pen"></i></div>
                         <h3>Анна</h3>
                         <div class="role">Промт-инженер</div>
-                        <p>Помогает формулировать идеи и превращать их в понятные промты для ИИ, контролирует качество.</p>
+                        <p>Формулирует задачи для ИИ, помогает сохранять единый стиль и контролирует качество результата.</p>
                     </div>
                 </div>
 
-                <h2>Почему выбирают нас</h2>
+                <h2>Наш подход</h2>
                 <div class="cards-grid">
                     <div class="card">
                         <i class="fas fa-heart"></i>
-                        <h3>Для своих</h3>
-                        <p>Мы обычные ребята, понимаем, что нужно нашим соседям и друзьям. Без пафоса и сложных терминов.</p>
+                        <h3>Понятно с первого шага</h3>
+                        <p>Слушаем задачу, говорим человеческим языком и не усложняем то, что можно сделать проще.</p>
                     </div>
                     <div class="card">
                         <i class="fas fa-rocket"></i>
-                        <h3>Современно и быстро</h3>
-                        <p>Используем трендовые технологии и ИИ, чтобы сделать сайт за 1-3 дня.</p>
+                        <h3>AI-assisted workflow</h3>
+                        <p>Используем ИИ как инструмент ускорения, а решения по структуре, дизайну и качеству проверяем сами.</p>
                     </div>
                     <div class="card">
                         <i class="fas fa-coins"></i>
-                        <h3>Доступно каждому</h3>
-                        <p>Цены начинаются от 500 рублей. Мы не студия, а энтузиасты, поэтому можем позволить себе низкие цены.</p>
+                        <h3>Вдумчиво к деталям</h3>
+                        <p>Не просто собираем страницу. Продумываем подачу, удобство, адаптивность и то, какое впечатление она оставляет.</p>
                     </div>
                 </div>
 
