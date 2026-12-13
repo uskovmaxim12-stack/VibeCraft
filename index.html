@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>VibeCraft — сайты для своих</title>
+    <meta name="description" content="VibeCraft — небольшая команда, которая помогает превращать идеи в современные сайты. Обсудим ваш проект и подберём решение.">
+    <meta name="theme-color" content="#F8FAFC">
+    <meta property="og:title" content="VibeCraft — сайты для своих">
+    <meta property="og:description" content="Создаём понятные и современные сайты для людей и небольших проектов.">
     <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -842,11 +846,13 @@
     <!-- ПОДВАЛ -->
     <footer>
         <div class="container">
-            © 2026 VibeCraft. Создаём сайты и цифровые проекты.
+            © <span id="currentYear">2026</span> VibeCraft. Создаём сайты и цифровые проекты.
         </div>
     </footer>
 
     <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
         // Переключение разделов
         function switchSection(sectionId, updateHash = true) {
             const allowedSections = ['home', 'news', 'order', 'vacancies', 'guides'];
