@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Мой заказ — VibeCraft</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191c22;--line:#2c3039;--muted:#9298a4;--text:#f4f5f7;--accent:#ff7849;--green:#73d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#35221b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+main{width:min(1080px,100%);margin:auto;padding:28px 18px 56px}.brand{font-size:21px;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.back{color:#d8dbe2;text-decoration:none;font-size:13px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.045em;margin:0 0 10px}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#1d2027,#17191e);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.state{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:30px;background:#30251f;color:#ffb18e;font-size:12px;font-weight:800}.state.ready{background:#1d352b;color:#8ee0b2}
+.statusline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}.meta{font-size:13px;color:var(--muted)}.error{color:#ffaaa0;background:#332322;border:1px solid #68413c;padding:13px;border-radius:12px}
+iframe{width:100%;height:min(75vh,760px);min-height:500px;background:white;border:1px solid var(--line);border-radius:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;background:var(--accent);color:#17191e;text-decoration:none;font-weight:800;border:0;cursor:pointer}.btn.secondary{background:#252932;color:#f4f5f7;border:1px solid var(--line)}
+#previewPanel[hidden],#deliveryPanel[hidden],#errorPanel[hidden]{display:none}
+footer{color:#777e8b;font-size:12px;text-align:center;margin-top:28px}
+@media(max-width:600px){main{padding:18px 13px 36px}.panel{padding:17px;border-radius:16px}header{margin-bottom:26px}iframe{min-height:440px;height:68vh}.actions .btn{width:100%}}
+</style>
+</head>
+<body><main>
+<header><a class="brand" href="./index.html" style="text-decoration:none;color:inherit">Vibe<span>Craft</span></a><a class="back" href="./index.html">На главную ↗</a></header>
+<h1>Ваш заказ</h1><p class="muted">Здесь отображается ход работы и появится интерактивный предпросмотр сайта.</p>
+<section class="panel" id="statusPanel">
+  <div class="statusline"><span class="state" id="statusBadge">Загружаем статус…</span><span class="meta" id="orderDate"></span></div>
+  <h2 id="statusTitle" style="margin:0 0 7px;font-size:20px">Проверяем ссылку</h2>
+  <p class="muted" id="statusText" style="margin:0">Подключаемся к VibeCraft.</p>
+  <p class="meta" id="deadline"></p>
+</section>
+<section class="panel" id="previewPanel" hidden>
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><div><h2 style="margin:0;font-size:19px">Предпросмотр сайта</h2><p class="muted" style="margin:4px 0 0;font-size:13px">Это отдельная тестовая версия. Она ещё не заменяет ваш действующий сайт.</p></div><a class="btn secondary" id="openPreview" target="_blank" rel="noopener noreferrer">Открыть отдельно ↗</a></div>
+  <iframe id="previewFrame" title="Предпросмотр вашего сайта" loading="lazy" sandbox="allow-scripts allow-forms allow-popups"></iframe>
+</section>
+<section class="panel" id="deliveryPanel" hidden><h2 style="margin-top:0">Готовый сайт</h2><p class="muted" id="deliveryText"></p><a class="btn" id="deliveryLink" target="_blank" rel="noopener noreferrer">Открыть готовый сайт ↗</a></section>
+<section class="panel" id="errorPanel" hidden><div class="error" id="errorText"></div><button class="btn secondary" id="retry" style="margin-top:14px">Повторить загрузку</button></section>
+<footer>Персональная ссылка защищена случайным секретным ключом. Не пересылайте её посторонним.</footer>
+</main>
+<script>
+const FUNCTION_URL="https://aikuhjxmcxstfanmxgot.supabase.co/functions/v1/order-portal";
+const PUBLIC_KEY="sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu";
+const statusMap={
+ queued:["В очереди","Заявка получена. Система ожидает ближайший цикл обработки.","Заказ зарегистрирован."],
+ analyzing:["Изучаем задачу","Разбираем требования и планируем структуру сайта.","Подготовка проекта."],
+ building:["Создаём сайт","Собираем страницы, дизайн и адаптивную версию.","Идёт разработка."],
+ testing:["Проверяем сайт","Проверяем ссылки, формы, мобильную версию и ошибки.","Контроль качества."],
+ preview_ready:["Предпросмотр готов","Первая версия сайта доступна ниже. Посмотрите её и сохраните ссылку.","Можно проверить результат."],
+ delivered:["Сайт готов","Работа завершена. Ниже доступна финальная версия.","Готово."],
+ needs_info:["Нужно уточнение","Для продолжения не хватает информации. Следите за сообщением VibeCraft.","Ожидаем уточнение."],
+ blocked:["Нужна дополнительная проверка","Автоматическая сборка остановлена, чтобы не выдавать некорректный результат.","Требуется проверка."]
+};
+const $=id=>document.getElementById(id);
+function showError(message){$("errorPanel").hidden=false;$("errorText").textContent=message}
+function validPreview(url){return typeof url==="string"&&/^https:\/\/uskovmaxim12-stack\.github\.io\/VibeCraft\/previews\/[0-9a-f-]{36}\/index\.html$/i.test(url)}
+async function load(){
+  $("errorPanel").hidden=true;$("statusTitle").textContent="Загружаем заказ…";
+  const token=location.hash.slice(1).trim().toLowerCase();
+  if(!/^[a-f0-9]{64}$/.test(token)){showError("В ссылке отсутствует ключ доступа. Откройте полную персональную ссылку из формы заказа.");return}
+  try{
+    const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({token}),cache:"no-store"});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Не удалось загрузить заказ.");
+    const [label,title,description]=statusMap[data.pipeline_status]||["В обработке","Статус обновляется","Пожалуйста, зайдите позже."];
+    $("statusBadge").textContent=label;$("statusBadge").classList.toggle("ready",["preview_ready","delivered"].includes(data.pipeline_status));
+    $("statusTitle").textContent=title;$("statusText").textContent=data.message||description;
+    $("orderDate").textContent=data.created_at?"Создан: "+new Date(data.created_at).toLocaleString("ru-RU"):"";
+    $("deadline").textContent=data.deadline_at?"Целевой срок первой версии: "+new Date(data.deadline_at).toLocaleString("ru-RU"):"";
+    if(validPreview(data.preview_url)){
+      $("previewPanel").hidden=false;$("previewFrame").src=data.preview_url;$("openPreview").href=data.preview_url;
+    }else{$("previewPanel").hidden=true;$("previewFrame").removeAttribute("src")}
+    if(data.delivery_url&&validPreview(data.delivery_url)){
+      $("deliveryPanel").hidden=false;$("deliveryLink").href=data.delivery_url;
+      $("deliveryText").textContent="Финальная версия опубликована.";
+    }
+  }catch(e){showError(e.message||"Временная ошибка. Попробуйте ещё раз.")}
+}
+$("retry").addEventListener("click",load);
+load();
+</script></body></html>
