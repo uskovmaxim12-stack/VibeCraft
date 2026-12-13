@@ -16,7 +16,7 @@
 <div class="eyebrow">Project workspace</div><h1>Ваш проект.</h1><p class="intro">Здесь собраны этапы работы, сообщения и интерактивный предпросмотр. Сохраните эту страницу — она открывает доступ к вашему заказу.</p>
 <section class="panel" id="statusPanel">
 <div class="status-top"><span class="badge" id="statusBadge">Загружаем статус…</span><span class="meta" id="orderDate"></span></div>
-<h2 class="status-title" id="statusTitle">Проверяем ссылку</h2><p class="status-text" id="statusText">Подключаемся к VibeCraft.</p><p class="deadline" id="deadline"></p>
+<h2 class="status-title" id="statusTitle">Проверяем ссылку</h2><p class="status-text" id="statusText">Подключаемся к VibeCraft.</p><p class="deadline" id="deadline"></p><p class="meta">Статус обновляется автоматически каждые 30 секунд.</p>
 <div class="progress" id="progress" aria-label="Этапы производства">
 <div class="progress-step" data-step="0"><div class="progress-line"><span></span></div><small>Анализ</small></div>
 <div class="progress-step" data-step="1"><div class="progress-line"><span></span></div><small>Разработка</small></div>
@@ -43,6 +43,7 @@ const FEEDBACK_URL="https://aikuhjxmcxstfanmxgot.supabase.co/functions/v1/order-
 const PUBLIC_KEY="sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu";
 const $=function(id){return document.getElementById(id);};
 let currentToken="";
+let loading=false;
 const statusMap={
  queued:["В очереди","Заявка получена. Система ожидает ближайший цикл обработки.",0],
  analyzing:["Изучаем задачу","Разбираем требования и планируем структуру сайта.",0],
@@ -64,6 +65,8 @@ function updateProgress(status){
  });
 }
 async function load(){
+ if(loading)return;
+ loading=true;
  $("errorPanel").hidden=true;$("previewPanel").hidden=true;$("deliveryPanel").hidden=true;$("feedbackPanel").hidden=true;
  $("previewFrame").removeAttribute("src");$("statusTitle").textContent="Загружаем заказ…";
  const token=location.hash.slice(1).trim().toLowerCase();currentToken=token;
@@ -86,6 +89,7 @@ async function load(){
    $("deliveryPanel").hidden=false;$("deliveryLink").href=data.delivery_url;
   }
  }catch(error){showError(error.message||"Временная ошибка. Попробуйте ещё раз.");}
+ finally{loading=false;}
 }
 $("retry").addEventListener("click",load);
 $("feedbackForm").addEventListener("submit",async function(event){
@@ -101,5 +105,8 @@ $("feedbackForm").addEventListener("submit",async function(event){
  finally{$("feedbackSubmit").disabled=false;}
 });
 load();
+window.setInterval(function(){if(!document.hidden)load();},30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
+window.addEventListener("focus",load);
 </script>
 </body></html>
