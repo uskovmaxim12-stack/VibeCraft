@@ -28,9 +28,9 @@
 <iframe id="previewFrame" title="Предпросмотр вашего сайта" loading="lazy" sandbox="allow-scripts allow-forms allow-popups"></iframe>
 </section>
 <section class="panel" id="feedbackPanel" hidden>
-<div class="panel-head"><div><h2>Нужно ваше уточнение</h2><p>Ответьте на вопрос, чтобы производство могло продолжиться.</p></div></div>
+<div class="panel-head"><div><h2 id="feedbackTitle">Нужно ваше уточнение</h2><p id="feedbackIntro">Ответьте на вопрос, чтобы производство могло продолжиться.</p></div></div>
 <p class="feedback-copy">Ваш ответ будет прикреплён только к этому заказу.</p>
-<form class="feedback" id="feedbackForm"><textarea id="feedbackText" maxlength="2000" minlength="10" required placeholder="Напишите ответ…"></textarea><div class="actions"><button class="btn" id="feedbackSubmit" type="submit">Отправить ответ ↗</button></div><p class="feedback-status" id="feedbackStatus" aria-live="polite"></p></form>
+<form class="feedback" id="feedbackForm"><textarea id="feedbackText" maxlength="2000" minlength="10" required placeholder="Напишите ответ или пожелания к сайту…"></textarea><div class="actions"><button class="btn" id="feedbackSubmit" type="submit">Отправить сообщение ↗</button></div><p class="feedback-status" id="feedbackStatus" aria-live="polite"></p></form>
 </section>
 <section class="panel" id="deliveryPanel" hidden><div class="panel-head"><div><h2>Финальная версия</h2><p id="deliveryText">Сайт опубликован.</p></div></div><a class="btn delivery-link" id="deliveryLink" target="_blank" rel="noopener noreferrer">Открыть готовый сайт ↗</a></section>
 <section class="panel" id="errorPanel" hidden><div class="error" id="errorText"></div><div class="actions"><button class="btn secondary" id="retry" type="button">Повторить загрузку</button></div></section>
@@ -84,7 +84,12 @@ async function load(){
   if(validPreview(data.preview_url)){
    $("previewPanel").hidden=false;$("previewFrame").src=data.preview_url;$("openPreview").href=data.preview_url;
   }
-  $("feedbackPanel").hidden=status!=="needs_info";
+  const canRespond=status==="needs_info"||status==="delivered";
+  $("feedbackPanel").hidden=!canRespond;
+  $("feedbackTitle").textContent=status==="delivered"?"Запросить доработку":"Нужно ваше уточнение";
+  $("feedbackIntro").textContent=status==="delivered"?"Опишите, что нужно изменить. Текущая версия останется доступна, пока готовится обновление.":"Ответьте на вопрос, чтобы производство могло продолжиться.";
+  $("feedbackText").placeholder=status==="delivered"?"Например: измените цвет кнопок, добавьте блок с контактами…":"Напишите ответ…";
+  $("feedbackSubmit").textContent=status==="delivered"?"Отправить запрос ↗":"Отправить ответ ↗";
   if(status==="delivered"&&validPreview(data.delivery_url)){
    $("deliveryPanel").hidden=false;$("deliveryLink").href=data.delivery_url;
   }
