@@ -56,8 +56,7 @@ button:disabled{opacity:.55;cursor:wait}
 </main></div><div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle">Новая запись</h3><form id="modalForm"></form></div></div><div class="toast" id="toast"></div>
 <script>
 const URL='https://aikuhjxmcxstfanmxgot.supabase.co',KEY='sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu';
-if(!window.supabase){document.getElementById('loginError').textContent='Не загрузилась библиотека авторизации. Проверьте соединение и обновите страницу.';document.getElementById('loginError').style.display='block';throw new Error('Supabase client library unavailable');}
-const db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const db=window.supabase?window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const $=id=>document.getElementById(id),tables=['orders','applications','projects','tasks','posts'];let data={orders:[],applications:[],projects:[],tasks:[],posts:[]},currentRole='member',loading=false;
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>new Date(s).toLocaleDateString('ru-RU',{day:'2-digit',month:'short'});
@@ -65,6 +64,7 @@ const label=s=>({new:'Новая',in_progress:'В работе',waiting:'Ожи�
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function err(t){$('loginError').textContent=t;$('loginError').style.display='block'}
 async function session(){
+  if(!db){err('Не загрузилась библиотека авторизации. Проверьте интернет и обновите страницу.');return}
   const r=await db.auth.getSession(),u=r.data.session?.user;
   if(!u){$('loginScreen').hidden=false;$('app').hidden=true;return}
   const pendingInvite=localStorage.getItem('vibecraft_invite');
@@ -90,6 +90,7 @@ async function session(){
 $('loginForm').onsubmit=async e=>{
   e.preventDefault();$('loginBtn').disabled=true;$('loginError').style.display='none';
   try{
+    if(!db)throw new Error('Не загрузилась библиотека авторизации. Проверьте интернет и обновите страницу.');
     const r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
     if(r.error){err('Не удалось войти. Проверьте email и пароль.');return}
     await session();
@@ -102,6 +103,7 @@ $('signupForm').onsubmit=async e=>{
   e.preventDefault();$('signupBtn').disabled=true;$('loginError').style.display='none';
   const code=$('inviteCode').value.trim();
   try{
+    if(!db)throw new Error('Не загрузилась библиотека авторизации. Проверьте интернет и обновите страницу.');
     if(!/^[A-Fa-f0-9]{48}$/.test(code)){err('Код приглашения должен содержать 48 символов (латинские буквы A–F и цифры).');return}
     const email=$('signupEmail').value.trim();const password=$('signupPassword').value;
     if(password.length<8){err('Пароль должен содержать не менее 8 символов.');return}
@@ -115,7 +117,7 @@ $('signupForm').onsubmit=async e=>{
     }else{
       err('Аккаунт создан. Подтвердите email по ссылке из письма. После подтверждения вернитесь сюда и войдите под теми же данными — приглашение применится автоматически.');
     }
-  }catch(_){err('Не удалось завершить регистрацию. Проверьте соединение и повторите попытку.')}
+  }catch(error){err(error.message||'Не удалось завершить регистрацию. Проверьте соединение и повторите попытку.')}
   finally{$('signupBtn').disabled=false}
 };
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
