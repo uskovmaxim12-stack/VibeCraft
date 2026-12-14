@@ -160,7 +160,13 @@ function renderApps(){
 function statusSelect(t,x){let opts={orders:['new','in_progress','waiting','done','rejected'],applications:['new','reviewing','accepted','rejected'],tasks:['todo','doing','done'],posts:['draft','published','archived'],projects:['planning','design','development','review','completed','paused']}[t]||[];return '<select class="small" data-status="'+t+'" data-id="'+x.id+'">'+opts.map(s=>'<option value="'+s+'" '+(x.status===s?'selected':'')+'>'+label(s)+'</option>').join('')+'</select>'}
 function renderCards(t,id,key){
   let a=data[t],manager=['owner','manager'].includes(currentRole);
-  $(id).innerHTML=a.map(x=>'<div class="card"><div class="head"><h2>'+esc(x[key])+'</h2><span class="pill '+x.status+'">'+label(x.status)+'</span></div><p class="muted">'+esc(x.description||x.excerpt||x.content||'')+'</p><div class="item"><small>'+esc(x.client||x.assignee||x.category||'')+'</small><small>'+(x.deadline||x.due_date?date(x.deadline||x.due_date):date(x.created_at))+'</small>'+(t==='tasks'?statusSelect('tasks',x):manager&&t==='posts'?statusSelect('posts',x):manager&&t==='projects'?statusSelect('projects',x):'')+'</div></div>').join('')||'<div class="card empty">Пока пусто. Добавьте первую запись.</div>'
+  $(id).innerHTML=a.map(x=>{
+    const project=t==='tasks'&&x.project_id?data.projects.find(p=>p.id===x.project_id):null;
+    const taskCount=t==='projects'?data.tasks.filter(task=>task.project_id===x.id).length:null;
+    const meta=t==='tasks'?(project?'Проект: '+project.title:(x.assignee||'Без проекта')):(t==='projects'?(x.client||'Внутренний проект'):(x.assignee||x.category||''));
+    const extra=t==='projects'?'<span class="pill">'+taskCount+' задач</span>':(project?'<span class="pill">Связанный проект</span>':'');
+    return '<div class="card"><div class="head"><h2>'+esc(x[key])+'</h2><span class="pill '+esc(x.status)+'">'+esc(label(x.status))+'</span></div><p class="muted">'+esc(x.description||x.excerpt||x.content||'')+'</p><div class="item"><small>'+esc(meta)+'</small><small>'+(x.deadline||x.due_date?date(x.deadline||x.due_date):date(x.created_at))+'</small>'+extra+(t==='tasks'?statusSelect('tasks',x):manager&&t==='posts'?statusSelect('posts',x):manager&&t==='projects'?statusSelect('projects',x):'')+'</div></div>';
+  }).join('')||'<div class="card empty">Пока пусто. Добавьте первую запись.</div>'
 }
 $('nav').onclick=e=>{let b=e.target.closest('[data-view]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+b.dataset.view));let t={overview:['Обзор студии','Всё важное о работе команды — в одном месте.'],orders:['Заявки','Каждая заявка проходит автоматический цикл: анализ, сборка, проверка и выдача.'],applications:['Кандидаты','Отклики и развитие команды.'],projects:['Проекты','От первого брифа до запуска.'],tasks:['Задачи','План команды и следующие действия.'],posts:['Контент','Новости и публикации VibeCraft.'],ai:['Управление с ИИ','Стратегия, аудит и управленческие решения.']}[b.dataset.view];$('pageTitle').textContent=t[0];$('pageSub').textContent=t[1]};
 document.addEventListener('click',e=>{let g=e.target.closest('[data-goto]');if(g){$('nav').querySelector('[data-view="'+g.dataset.goto+'"]').click();return}let d=e.target.closest('[data-detail]');if(d)detail(d.dataset.detail,d.dataset.id)});
@@ -195,7 +201,7 @@ function detail(t,id){
 }
 function form(kind){
   const configs={
-    task:{title:'Новая задача',table:'tasks',fields:[['title','Название','text',true],['description','Описание','textarea'],['assignee','Ответственный','text'],['priority','Приоритет','select','normal',['low','normal','high','urgent']],['due_date','Срок','date']]},
+    task:{title:'Новая задача',table:'tasks',fields:[['title','Название','text',true],['project_id','Проект','project_select'],['description','Описание','textarea'],['assignee','Ответственный','text'],['priority','Приоритет','select','normal',['low','normal','high','urgent']],['due_date','Срок','date']]},
     project:{title:'Новый проект',table:'projects',fields:[['title','Название проекта','text',true],['client','Клиент','text'],['description','Описание','textarea'],['status','Этап','select','planning',['planning','design','development','review','completed','paused']],['deadline','Дедлайн','date'],['budget','Бюджет','text']]},
     post:{title:'Новая публикация',table:'posts',fields:[['title','Заголовок','text',true],['excerpt','Краткое описание','textarea'],['content','Текст','textarea'],['category','Категория','select','news',['news','guide','announcement']],['status','Статус','select','draft',['draft','published','archived']]]}
   };
@@ -207,6 +213,8 @@ function form(kind){
     let control='';
     if(type==='textarea'){
       control='<textarea id="field-'+name+'" name="'+name+'"></textarea>';
+    }else if(type==='project_select'){
+      control='<select id="field-'+name+'" name="'+name+'"><option value="">Без привязки к проекту</option>'+data.projects.map(project=>'<option value="'+project.id+'">'+esc(project.title)+'</option>').join('')+'</select>';
     }else if(type==='select'){
       control='<select id="field-'+name+'" name="'+name+'">'+field[4].map(option=>'<option value="'+option+'" '+(option===field[3]?'selected':'')+'>'+label(option)+'</option>').join('')+'</select>';
     }else{
@@ -220,6 +228,7 @@ function form(kind){
   $('modalForm').onsubmit=async e=>{
     e.preventDefault();
     const obj=Object.fromEntries(new FormData(e.target).entries());
+    if(kind==='task'&&!obj.project_id)obj.project_id=null;
     if(kind==='post'&&obj.status==='published')obj.published_at=new Date().toISOString();
     try{
       const result=await db.from(config.table).insert(obj);
