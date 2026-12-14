@@ -67,10 +67,10 @@ function err(t){$('loginError').textContent=t;$('loginError').style.display='blo
 async function session(){
   const r=await db.auth.getSession(),u=r.data.session?.user;
   if(!u){$('loginScreen').hidden=false;$('app').hidden=true;return}
-  const pendingInvite=sessionStorage.getItem('vibecraft_invite');
+  const pendingInvite=localStorage.getItem('vibecraft_invite');
   if(pendingInvite){
     const claim=await db.rpc('claim_vibecraft_invite',{invite_code:pendingInvite});
-    if(!claim.error)sessionStorage.removeItem('vibecraft_invite');
+    if(!claim.error)localStorage.removeItem('vibecraft_invite');
   }
   const m=await db.from('team_members').select('display_name,is_active,role').eq('user_id',u.id).maybeSingle();
   if(m.error||!m.data||!m.data.is_active){
@@ -105,13 +105,13 @@ $('signupForm').onsubmit=async e=>{
     if(!/^[A-Fa-f0-9]{48}$/.test(code)){err('Код приглашения должен содержать 48 символов (латинские буквы A–F и цифры).');return}
     const email=$('signupEmail').value.trim();const password=$('signupPassword').value;
     if(password.length<8){err('Пароль должен содержать не менее 8 символов.');return}
-    sessionStorage.setItem('vibecraft_invite',code);
+    localStorage.setItem('vibecraft_invite',code);
     const r=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
-    if(r.error){sessionStorage.removeItem('vibecraft_invite');err(r.error.message||'Не удалось создать аккаунт. Проверьте email и пароль.');return}
+    if(r.error){localStorage.removeItem('vibecraft_invite');err(r.error.message||'Не удалось создать аккаунт. Проверьте email и пароль.');return}
     if(r.data.session){
       const claim=await db.rpc('claim_vibecraft_invite',{invite_code:code});
       if(claim.error){err('Аккаунт создан, но приглашение не принято. Проверьте код или срок его действия.');return}
-      sessionStorage.removeItem('vibecraft_invite');await session();
+      localStorage.removeItem('vibecraft_invite');await session();
     }else{
       err('Аккаунт создан. Подтвердите email по ссылке из письма. После подтверждения вернитесь сюда и войдите под теми же данными — приглашение применится автоматически.');
     }
