@@ -41,10 +41,10 @@ button:disabled{opacity:.55;cursor:wait}
   .toast{left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));text-align:center}
 }
 </style></head><body>
-<div class="login" id="loginScreen"><div class="loginbox"><div class="brand"><div class="mark">V</div><span>Vibe<em>Craft</em></span></div><div class="eyebrow">STUDIO CONTROL</div><h1>С возвращением.</h1><p>Закрытое рабочее пространство команды. Войдите под аккаунтом, которому выдан доступ.</p><form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Пароль</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn primary" id="loginBtn" style="width:100%">Войти в студию</button></form>
+<div class="login" id="loginScreen"><div class="loginbox"><div class="brand"><div class="mark">V</div><span>Vibe<em>Craft</em></span></div><div class="eyebrow">STUDIO CONTROL</div><h1>С возвращением.</h1><p>Закрытое рабочее пространство команды. Войдите под аккаунтом, которому выдан доступ.</p><form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Пароль</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn primary" id="loginBtn" type="submit" style="width:100%">Войти в студию</button></form>
 <button class="btn" type="button" id="toggleSignup" style="width:100%;margin-top:10px">Первый вход? Создать аккаунт</button>
-<form id="signupForm" hidden style="margin-top:16px"><div class="field"><label>Код приглашения</label><input id="inviteCode" autocomplete="off" required></div><button class="btn primary" id="signupBtn" style="width:100%">Создать аккаунт владельца</button></form><div class="notice" id="loginError"></div></div></div>
-<div class="shell" id="app" hidden><aside class="side"><div class="brand"><div class="mark">V</div><span>Vibe<em>Craft</em></span></div><div class="eyebrow" style="padding:0 10px">AUTOMATED STUDIO</div><nav class="nav" id="nav"><button class="active" data-view="overview">◫ &nbsp;Обзор</button><button data-view="orders">↗ &nbsp;Заявки</button><button data-view="projects">▣ &nbsp;Проекты</button></nav><div class="user"><b id="userName">Команда</b></div></aside>
+<form id="signupForm" hidden style="margin-top:16px"><div class="field"><label>Email владельца</label><input id="signupEmail" type="email" autocomplete="email" required></div><div class="field"><label>Новый пароль</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label>Одноразовый код приглашения</label><input id="inviteCode" autocomplete="off" autocapitalize="off" spellcheck="false" required></div><button class="btn primary" id="signupBtn" type="submit" style="width:100%">Создать аккаунт</button><button class="btn" type="button" id="backToLogin" style="width:100%;margin-top:9px">Вернуться ко входу</button></form><div class="notice" id="loginError"></div></div></div>
+<div class="shell" id="app" hidden><aside class="side"><div class="brand"><div class="mark">V</div><span>Vibe<em>Craft</em></span></div><div class="eyebrow" style="padding:0 10px">AUTOMATED STUDIO</div><nav class="nav" id="nav"><button class="active" data-view="overview">◫ &nbsp;Обзор</button><button data-view="orders">↗ &nbsp;Заявки</button><button data-view="projects">▣ &nbsp;Проекты</button><button data-view="tasks">⌘ &nbsp;Задачи</button><button data-view="posts">▤ &nbsp;Публикации</button><button data-view="applications">◎ &nbsp;Команда</button><button data-view="ai">✦ &nbsp;Управление</button></nav><div class="user"><b id="userName">Команда</b></div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">VIBECRAFT / AI PRODUCTION</div><h1 id="pageTitle">Обзор студии</h1><p class="sub" id="pageSub">Заказы, сборка сайтов и готовые предпросмотры.</p></div><div class="actions"><button class="btn" id="refresh">↻ Обновить</button><button class="btn" id="logout" aria-label="Выйти из аккаунта">Выйти</button></div></header>
 <section class="view active" id="view-overview"><div class="grid stats"><div class="card"><div class="statlabel">Новые заявки</div><div class="num" id="sOrders">—</div><div class="hint">В очереди на разбор</div></div><div class="card"><div class="statlabel">Сайты в сборке</div><div class="num" id="sBuilding">—</div><div class="hint">Автоматическая работа</div></div><div class="card"><div class="statlabel">Ждут уточнения</div><div class="num" id="sReady">—</div><div class="hint">Ожидается ответ заказчика</div></div><div class="card"><div class="statlabel">Выдано клиентам</div><div class="num" id="sDelivered">—</div><div class="hint">Готовые сайты</div></div></div><div class="grid columns"><div class="card"><div class="head"><h2>Последние заказы</h2><button class="small" data-goto="orders">Все заказы →</button></div><div id="recent" class="empty">Загрузка…</div></div><div class="card"><div class="head"><h2>Производственный статус</h2></div><div id="pipelineSummary" class="empty">Загрузка…</div><p class="muted" style="font-size:12px;line-height:1.6">Система ежедневно проверяет очередь, создаёт отдельные версии сайтов и публикует предпросмотр. Если требования неясны, заказ останавливается для уточнения.</p></div></div></section>
 <section class="view" id="view-orders"><div class="filters"><input id="orderSearch" placeholder="Поиск по заявкам"><select id="orderFilter"><option value="">Все этапы</option><option value="queued">В очереди</option><option value="analyzing">Анализ</option><option value="building">Разработка</option><option value="testing">Проверка</option><option value="preview_ready">Предпросмотр</option><option value="delivered">Выдано</option><option value="needs_info">Нужно уточнение</option><option value="blocked">Остановлено</option></select></div><div class="tablewrap"><table><thead><tr><th>Клиент</th><th>Услуга</th><th>Контакт</th><th>Дедлайн</th><th>Этап</th><th></th></tr></thead><tbody id="ordersTable"></tbody></table></div></section>
@@ -55,7 +55,9 @@ button:disabled{opacity:.55;cursor:wait}
 <section class="view" id="view-ai"><div class="card" style="margin-bottom:14px"><div class="eyebrow">AI MANAGEMENT</div><h2 style="font:800 22px Manrope;margin:0 0 8px">Пульт управляющего</h2><p class="muted" style="line-height:1.7;margin:0">Стратегия, аудит, гипотезы роста, приоритеты и решения, которые требуют утверждения владельца. Я буду формировать управленческие предложения в нашей работе, а утверждённые решения превращать в задачи команды.</p></div><div class="grid ai-grid"><div class="card"><div class="head"><h2>Стратегические приоритеты</h2><span class="pill new">Фокус</span></div><div class="item"><div><b>01 · Стабильный поток заявок</b><small>Путь клиента, формы, аналитика</small></div></div><div class="item"><div><b>02 · Портфолио с реальными кейсами</b><small>Результат, процесс, задача клиента</small></div></div><div class="item"><div><b>03 · Упаковка команды</b><small>Роли, лица, принципы и стиль</small></div></div><div class="item"><div><b>04 · Прозрачный процесс</b><small>Бриф → оценка → прототип → запуск</small></div></div></div><div class="card"><div class="head"><h2>Принцип управления</h2></div><p class="muted" style="line-height:1.7">Никаких выдуманных кейсов и обещаний. Сначала качество продукта, затем привлечение клиентов. Все важные изменения фиксируются, а решения с финансовыми или публичными последствиями согласуются с владельцем.</p></div></div></section>
 </main></div><div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle">Новая запись</h3><form id="modalForm"></form></div></div><div class="toast" id="toast"></div>
 <script>
-const URL='https://aikuhjxmcxstfanmxgot.supabase.co',KEY='sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu',db=window.supabase.createClient(URL,KEY);
+const URL='https://aikuhjxmcxstfanmxgot.supabase.co',KEY='sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu';
+if(!window.supabase){document.getElementById('loginError').textContent='Не загрузилась библиотека авторизации. Проверьте соединение и обновите страницу.';document.getElementById('loginError').style.display='block';throw new Error('Supabase client library unavailable');}
+const db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id),tables=['orders','applications','projects','tasks','posts'];let data={orders:[],applications:[],projects:[],tasks:[],posts:[]},currentRole='member',loading=false;
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>new Date(s).toLocaleDateString('ru-RU',{day:'2-digit',month:'short'});
@@ -94,20 +96,24 @@ $('loginForm').onsubmit=async e=>{
   }catch(_){err('Не удалось связаться с сервером. Проверьте интернет и повторите попытку.')}
   finally{$('loginBtn').disabled=false}
 };
-$('toggleSignup').onclick=()=>{$('signupForm').hidden=!$('signupForm').hidden;$('toggleSignup').textContent=$('signupForm').hidden?'Первый вход? Создать аккаунт':'Скрыть регистрацию'};
+$('toggleSignup').onclick=()=>{const opening=$('signupForm').hidden;$('signupForm').hidden=!opening;$('loginForm').hidden=opening;$('loginError').style.display='none';$('toggleSignup').textContent=opening?'Уже есть аккаунт? Войти':'Первый вход? Создать аккаунт';};
+$('backToLogin').onclick=()=>{$('signupForm').hidden=true;$('loginForm').hidden=false;$('loginError').style.display='none';$('toggleSignup').textContent='Первый вход? Создать аккаунт';};
 $('signupForm').onsubmit=async e=>{
   e.preventDefault();$('signupBtn').disabled=true;$('loginError').style.display='none';
   const code=$('inviteCode').value.trim();
   try{
+    if(!/^[A-Fa-f0-9]{48}$/.test(code)){err('Код приглашения должен содержать 48 символов (латинские буквы A–F и цифры).');return}
+    const email=$('signupEmail').value.trim();const password=$('signupPassword').value;
+    if(password.length<8){err('Пароль должен содержать не менее 8 символов.');return}
     sessionStorage.setItem('vibecraft_invite',code);
-    const r=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value});
-    if(r.error){sessionStorage.removeItem('vibecraft_invite');err('Не удалось создать аккаунт. Проверьте данные и попробуйте ещё раз.');return}
+    const r=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+    if(r.error){sessionStorage.removeItem('vibecraft_invite');err(r.error.message||'Не удалось создать аккаунт. Проверьте email и пароль.');return}
     if(r.data.session){
       const claim=await db.rpc('claim_vibecraft_invite',{invite_code:code});
       if(claim.error){err('Аккаунт создан, но приглашение не принято. Проверьте код или срок его действия.');return}
       sessionStorage.removeItem('vibecraft_invite');await session();
     }else{
-      err('Аккаунт создан. Подтвердите email по ссылке из письма, затем войдите — приглашение будет применено автоматически.');
+      err('Аккаунт создан. Подтвердите email по ссылке из письма. После подтверждения вернитесь сюда и войдите под теми же данными — приглашение применится автоматически.');
     }
   }catch(_){err('Не удалось завершить регистрацию. Проверьте соединение и повторите попытку.')}
   finally{$('signupBtn').disabled=false}
@@ -224,6 +230,7 @@ function form(kind){
 }
 
 $('addProject').onclick=()=>{if(['owner','manager'].includes(currentRole))form('project')};
+$('addTask').onclick=()=>form('task');
 $('addPost').onclick=()=>{if(['owner','manager'].includes(currentRole))form('post')};
 $('refresh').onclick=load;
 $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;$('appSearch').oninput=renderApps;$('appFilter').onchange=renderApps;
