@@ -56,8 +56,10 @@ button:disabled{opacity:.55;cursor:wait}
 <section class="view" id="view-ai"><div class="card" style="margin-bottom:14px"><div class="eyebrow">AI MANAGEMENT</div><h2 style="font:800 22px Manrope;margin:0 0 8px">Пульт управляющего</h2><p class="muted" style="line-height:1.7;margin:0">Стратегия, аудит, гипотезы роста, приоритеты и решения, которые требуют утверждения владельца. Я буду формировать управленческие предложения в нашей работе, а утверждённые решения превращать в задачи команды.</p></div><div class="grid ai-grid"><div class="card"><div class="head"><h2>Стратегические приоритеты</h2><span class="pill new">Фокус</span></div><div class="item"><div><b>01 · Стабильный поток заявок</b><small>Путь клиента, формы, аналитика</small></div></div><div class="item"><div><b>02 · Портфолио с реальными кейсами</b><small>Результат, процесс, задача клиента</small></div></div><div class="item"><div><b>03 · Упаковка команды</b><small>Роли, лица, принципы и стиль</small></div></div><div class="item"><div><b>04 · Прозрачный процесс</b><small>Бриф → оценка → прототип → запуск</small></div></div></div><div class="card"><div class="head"><h2>Принцип управления</h2></div><p class="muted" style="line-height:1.7">Никаких выдуманных кейсов и обещаний. Сначала качество продукта, затем привлечение клиентов. Все важные изменения фиксируются, а решения с финансовыми или публичными последствиями согласуются с владельцем.</p></div></div></section>
 </main></div><div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle">Новая запись</h3><form id="modalForm"></form></div></div><div class="toast" id="toast"></div>
 <script>
-const URL='https://aikuhjxmcxstfanmxgot.supabase.co',KEY='sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu';
-const db=window.supabase?window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+(()=>{
+
+const SUPABASE_URL='https://aikuhjxmcxstfanmxgot.supabase.co',KEY='sb_publishable_we_vRLiICGigBFqA8knmkA_sIVG1ONu';
+const db=window.supabase?window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const $=id=>document.getElementById(id),tables=['orders','applications','projects','tasks','posts'];let data={orders:[],applications:[],projects:[],tasks:[],posts:[]},currentRole='member',loading=false;
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>new Date(s).toLocaleDateString('ru-RU',{day:'2-digit',month:'short'});
@@ -273,4 +275,6 @@ $('addPost').onclick=()=>{if(['owner','manager'].includes(currentRole))form('pos
 $('refresh').onclick=load;
 $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;$('appSearch').oninput=renderApps;$('appFilter').onchange=renderApps;
 session().catch(()=>{ $('loginScreen').hidden=false; $('app').hidden=true; err('Не удалось загрузить панель. Проверьте соединение и обновите страницу.'); });
+
+})();
 </script></body></html>
