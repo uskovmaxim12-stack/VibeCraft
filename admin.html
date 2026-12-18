@@ -151,6 +151,64 @@ button:disabled{opacity:.55;cursor:wait}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+
+/* Mobile legibility: navigation, labels and actions are deliberately touch-sized */
+@media(max-width:600px){
+  .side{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .nav button{min-height:56px;padding:8px 5px;font-size:13px;line-height:1.25;border-radius:12px}
+  .main{padding:24px 16px calc(150px + env(safe-area-inset-bottom))}
+  .top{margin-bottom:25px}
+  h1{font-size:32px;line-height:1.14}
+  .sub{font-size:14px;line-height:1.65}
+  .top .eyebrow{font-size:11px}
+  .actions{gap:10px;margin-top:18px}
+  .actions .btn{min-height:50px;padding:11px 9px;font-size:14px;border-radius:13px}
+  .stats{gap:11px}
+  .card{padding:18px;border-radius:18px}
+  .statlabel{font-size:13px;min-height:35px;line-height:1.45}
+  .num{font-size:32px;margin:15px 0 4px}
+  .hint{font-size:12px;line-height:1.55}
+  .head{gap:12px;margin-bottom:17px}
+  .head h2{font-size:18px}
+  .item{padding:15px 0;gap:13px}
+  .item b{font-size:14px;line-height:1.45}
+  .item small{font-size:12px;line-height:1.55}
+  .pill{font-size:11px;padding:7px 10px}
+  .filters{gap:10px;margin-bottom:17px}
+  .filters input,.filters select,.field input,.field textarea,.field select{min-height:54px;padding:13px 14px;font-size:16px}
+  .field{gap:8px;margin-bottom:17px}
+  .field label{font-size:14px}
+  .field textarea{min-height:130px}
+  .tablewrap{margin-top:4px}
+  tbody{gap:13px}
+  tbody tr{padding:10px 14px;border-radius:17px}
+  tbody td{gap:14px;padding:13px 3px;font-size:14px;line-height:1.5}
+  tbody td:before{font-size:12px;flex-basis:82px;line-height:1.5}
+  tbody td .small{max-width:66%;min-height:44px;font-size:13px;padding:8px 9px}
+  .small{font-size:13px;min-height:42px;padding:9px 12px}
+  .head .btn{min-height:54px;font-size:15px}
+  .modalbox{padding:24px 18px calc(22px + env(safe-area-inset-bottom))}
+  .modalbox h3{font-size:23px;line-height:1.2}
+  .loginbox{padding:26px}
+  .loginbox h1{font-size:29px}
+  .loginbox p{font-size:15px;line-height:1.7}
+  .loginbox .btn{min-height:54px;font-size:15px}
+  .signup-details summary{font-size:14px;padding:16px 0}
+  .notice{font-size:14px;line-height:1.65;padding:15px}
+  .toast{font-size:14px;padding:15px 17px}
+}
+@media(max-width:360px){
+  .main{padding-inline:13px}
+  .nav{gap:5px}
+  .nav button{font-size:12px;min-height:55px;padding-inline:3px}
+  .stats{gap:8px}
+  .card{padding:15px}
+  .statlabel{font-size:12px}
+  .actions .btn{font-size:13px}
+}
+
 </style></head><body>
 <div class="login" id="loginScreen"><div class="loginbox"><div class="brand"><div class="mark">V</div><span>Vibe<em>Craft</em></span></div><div class="eyebrow">STUDIO CONTROL</div><h1>С возвращением.</h1><p>Закрытое рабочее пространство команды. Войдите под аккаунтом, которому выдан доступ.</p><form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Пароль</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn primary" id="loginBtn" type="submit" style="width:100%">Войти в студию</button></form>
 <details id="signupDetails" class="signup-details">
