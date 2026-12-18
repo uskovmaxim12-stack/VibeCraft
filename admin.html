@@ -128,7 +128,14 @@ async function load(){
   const allowed=manager?tables:tables.filter(t=>!['orders','applications','posts'].includes(t));
   Object.keys(data).forEach(t=>data[t]=[]);
   try{
-    const rs=await Promise.all(allowed.map(t=>db.from(t).select('*').order('created_at',{ascending:false}).limit(100)));
+    const columns={
+      orders:'id,name,email,contact,service,budget,details,source,status,internal_note,created_at,updated_at,pipeline_status,pipeline_attempts,pipeline_started_at,deadline_at,preview_url,delivery_url,generated_commit,generation_error,generation_report,requirements,last_processed_at,client_access_expires_at,client_message,client_reply,client_replied_at',
+      applications:'id,name,email,phone,telegram,role,skills,message,status,internal_note,created_at,updated_at',
+      projects:'id,title,client,description,status,deadline,budget,created_at,updated_at',
+      tasks:'id,title,description,assignee,priority,status,due_date,created_at,updated_at,project_id',
+      posts:'id,title,excerpt,content,category,status,published_at,created_at,updated_at'
+    };
+    const rs=await Promise.all(allowed.map(t=>db.from(t).select(columns[t]).order('created_at',{ascending:false}).limit(100)));
     let failed=[];
     rs.forEach((r,i)=>{const t=allowed[i];if(!r.error)data[t]=r.data||[];else failed.push(t)});
     render();
