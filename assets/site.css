@@ -186,3 +186,91 @@ button:disabled{opacity:.55;cursor:wait}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Readability pass: larger type and touch targets without scaling down desktop */
+body{font-size:16px;line-height:1.7}
+.links a{font-size:14px}
+.eyebrow{font-size:11px}
+.nav-action,.btn{font-size:14px;min-height:50px}
+.lead{font-size:18px}
+.card p,.project-info p{font-size:14px;line-height:1.7}
+.step p{font-size:13px;line-height:1.7}
+.field label{font-size:13px}
+.form-note{font-size:12px}
+.footer{font-size:12px}
+
+@media(max-width:680px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{height:72px}
+  .brand{font-size:21px}
+  .brandmark{width:38px;height:38px;border-radius:13px}
+  .menu{width:50px;height:50px;font-size:22px;border-radius:14px}
+  .links{top:calc(100% + 9px);padding:10px}
+  .links a{font-size:16px;min-height:56px;padding:0 15px}
+  .hero{padding:58px 0 52px}
+  h1{font-size:clamp(43px,11.8vw,54px);line-height:1.02;margin:20px 0}
+  .page-hero .page-title{font-size:clamp(37px,9.4vw,44px);line-height:1.08}
+  .lead{font-size:17px;line-height:1.72}
+  .eyebrow{font-size:11px;letter-spacing:.14em}
+  .micro{font-size:13px;line-height:1.65}
+  .actions{gap:12px;margin:26px 0}
+  .actions .btn,.btn{min-height:56px;font-size:15px;padding-inline:18px;border-radius:15px}
+  .section{padding:68px 0}
+  .section-head{gap:18px;margin-bottom:26px}
+  .section-head h2,.page-title{font-size:clamp(33px,8.7vw,42px);line-height:1.08}
+  .section-head p{font-size:15px;line-height:1.7}
+  .cards,.project-grid,.steps{gap:14px}
+  .card{padding:23px;border-radius:20px}
+  .card-index{font-size:11px}
+  .card h3{font-size:21px;line-height:1.2;margin:17px 0 10px}
+  .card p,.project-info p{font-size:15px;line-height:1.72}
+  .card-link{font-size:14px;margin-top:20px}
+  .showcase{padding:23px;min-height:205px;border-radius:20px}
+  .showcase small{font-size:10px}
+  .showcase h3{font-size:25px;margin:24px 0 10px}
+  .showcase p{font-size:15px;line-height:1.7}
+  .step{padding:22px;border-radius:18px}
+  .step-num{font-size:11px}
+  .step h3{font-size:18px;margin:16px 0 9px}
+  .step p{font-size:14px;line-height:1.7}
+  .banner{padding:24px;border-radius:20px;gap:20px}
+  .banner h2{font-size:26px;line-height:1.15}
+  .banner p{font-size:15px;line-height:1.65}
+  .project-cover{height:190px;padding:23px}
+  .project-cover b{font-size:27px}
+  .project-info{padding:22px}
+  .project-info .tag{font-size:12px;padding:7px 11px}
+  .notice{font-size:14px;line-height:1.65;padding:17px}
+  .contact-grid{gap:28px}
+  .contact-grid h2{font-size:31px!important;line-height:1.14}
+  .form-card{padding:22px;border-radius:20px}
+  .form-grid{gap:17px}
+  .field{gap:8px}
+  .field label{font-size:14px}
+  .field input,.field select,.field textarea{min-height:54px;padding:14px 15px;font-size:16px;border-radius:13px}
+  .field textarea{min-height:160px}
+  .form-note{font-size:12px;line-height:1.7}
+  .form-status{font-size:14px;line-height:1.65}
+  .footer{font-size:12px;line-height:1.7;padding:28px 0 36px}
+  .footer-links{gap:18px}
+  .footer-links a{font-size:13px}
+  .editor{padding:14px;border-radius:21px}
+  .editor-top{padding-bottom:15px}
+  .editor-top span{font-size:9px}
+  .editor-heading{font-size:13px}
+  .metric{padding:12px 10px}
+  .metric small{font-size:9px}
+  .metric b{font-size:16px}
+  .preview{padding:15px}
+  .preview-label{font-size:9px}
+  .preview h3{font-size:23px}
+  .task-preview{font-size:11px;padding:12px}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 30px)}
+  h1{font-size:42px}
+  .page-hero .page-title{font-size:36px}
+  .lead{font-size:16px}
+  .card,.step,.showcase{padding:20px}
+  .links a{font-size:15px}
+}
