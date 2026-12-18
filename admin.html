@@ -63,7 +63,23 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const date=s=>new Date(s).toLocaleDateString('ru-RU',{day:'2-digit',month:'short'});
 const label=s=>({new:'Новая',in_progress:'В работе',waiting:'Ожидание',done:'Завершена',rejected:'Отклонена',reviewing:'На рассмотрении',accepted:'Принят',planning:'Планирование',design:'Дизайн',development:'Разработка',review:'Проверка',completed:'Завершён',paused:'Пауза',todo:'К выполнению',doing:'В работе',draft:'Черновик',published:'Опубликовано',archived:'Архив',low:'Низкий',normal:'Обычный',high:'Высокий',urgent:'Срочно',queued:'В очереди',analyzing:'Анализ',building:'Сборка',testing:'Проверка сайта',preview_ready:'Предпросмотр готов',delivered:'Выдан клиенту',needs_info:'Нужно уточнение',blocked:'Остановлено'})[s]||s;
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
-function err(t){$('loginError').textContent=t;$('loginError').style.display='block'}
+function err(t){const box=$('loginError');box.textContent=t;box.style.display='block';box.setAttribute('role','alert');box.setAttribute('aria-live','assertive')}
+function authError(error,mode='login'){
+  const code=String(error?.code||error?.name||'').toLowerCase();
+  const message=String(error?.message||'').toLowerCase();
+  if(code.includes('email_not_confirmed')||message.includes('email not confirmed'))return 'Почта ещё не подтверждена. Сначала открой письмо от VibeCraft / Supabase и перейди по ссылке подтверждения, затем войди здесь.';
+  if(code.includes('invalid_credentials')||message.includes('invalid login credentials'))return 'Неверная почта или пароль. Если аккаунт только что создан, сначала подтверди почту по ссылке из письма.';
+  if(code.includes('user_already_exists')||message.includes('already registered'))return 'Аккаунт с этой почтой уже существует. Вернись ко входу и используй пароль, заданный при регистрации.';
+  if(code.includes('weak_password')||message.includes('password should'))return 'Пароль слишком простой. Используй не менее 8 символов.';
+  if(message.includes('rate limit')||message.includes('too many requests'))return 'Слишком много попыток. Подожди немного и попробуй снова.';
+  if(mode==='signup')return 'Регистрация не завершена: '+(error?.message||'сервер отклонил запрос.');
+  return 'Вход не выполнен: '+(error?.message||'сервер не вернул подтверждение.');
+}
+async function withTimeout(promise,label){
+  let timer;
+  try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+': превышено время ожидания ответа сервера (20 секунд).')),20000)})])}
+  finally{clearTimeout(timer)}
+}
 async function session(){
   if(!db){err('Не загрузилась библиотека авторизации. Проверьте интернет и обновите страницу.');return}
   const r=await db.auth.getSession(),u=r.data.session?.user;
@@ -88,38 +104,42 @@ async function session(){
   $('loginScreen').hidden=true;$('app').hidden=false;
   await load()
 }
-$('loginForm').onsubmit=async e=>{
-  e.preventDefault();$('loginBtn').disabled=true;$('loginError').style.display='none';
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const button=$('loginBtn');button.disabled=true;button.textContent='Проверяем данные…';$('loginError').style.display='none';
   try{
-    if(!db)throw new Error('Не загрузилась библиотека авторизации. Проверьте интернет и обновите страницу.');
-    const r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-    if(r.error){err('Не удалось войти. Проверьте email и пароль.');return}
-    await session();
-  }catch(_){err('Не удалось связаться с сервером. Проверьте интернет и повторите попытку.')}
-  finally{$('loginBtn').disabled=false}
-};
+    if(!db)throw new Error('Не загрузилась библиотека авторизации. Обнови страницу и проверь подключение к интернету.');
+    const r=await withTimeout(db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value}),'Вход');
+    if(r.error){err(authError(r.error));return}
+    await withTimeout(session(),'Загрузка доступа');
+  }catch(error){err(error.message||'Не удалось выполнить вход. Повтори попытку.')}
+  finally{button.disabled=false;button.textContent='Войти в студию'}
+});
 $('backToLogin').onclick=()=>{$('signupDetails').open=false;$('loginForm').hidden=false;$('loginError').style.display='none';};
-$('signupForm').onsubmit=async e=>{
-  e.preventDefault();$('signupBtn').disabled=true;$('loginError').style.display='none';
+$('signupForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const button=$('signupBtn');button.disabled=true;button.textContent='Создаём аккаунт…';$('loginError').style.display='none';
   const code=$('inviteCode').value.trim();
   try{
-    if(!db)throw new Error('Не загрузилась библиотека авторизации. Проверьте интернет и обновите страницу.');
-    if(!/^[A-Fa-f0-9]{48}$/.test(code)){err('Код приглашения должен содержать 48 символов (латинские буквы A–F и цифры).');return}
+    if(!db)throw new Error('Не загрузилась библиотека авторизации. Обнови страницу и проверь интернет.');
+    if(!/^[A-Fa-f0-9]{48}$/.test(code))throw new Error('Код приглашения должен содержать ровно 48 символов (латинские A–F и цифры).');
     const email=$('signupEmail').value.trim();const password=$('signupPassword').value;
-    if(password.length<8){err('Пароль должен содержать не менее 8 символов.');return}
+    if(password.length<8)throw new Error('Пароль должен содержать не менее 8 символов.');
     localStorage.setItem('vibecraft_invite',code);
-    const r=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
-    if(r.error){localStorage.removeItem('vibecraft_invite');err(r.error.message||'Не удалось создать аккаунт. Проверьте email и пароль.');return}
+    const r=await withTimeout(db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}),'Регистрация');
+    if(r.error){localStorage.removeItem('vibecraft_invite');err(authError(r.error,'signup'));return}
     if(r.data.session){
-      const claim=await db.rpc('claim_vibecraft_invite',{invite_code:code});
-      if(claim.error){err('Аккаунт создан, но приглашение не принято. Проверьте код или срок его действия.');return}
-      localStorage.removeItem('vibecraft_invite');await session();
+      const claim=await withTimeout(db.rpc('claim_vibecraft_invite',{invite_code:code}),'Проверка приглашения');
+      if(claim.error)throw new Error('Аккаунт создан, но код приглашения не принят: '+claim.error.message);
+      if(!claim.data?.ok)throw new Error('Аккаунт создан, но сервер не подтвердил активацию приглашения. Не закрывай страницу; сообщи владельцу.');
+      localStorage.removeItem('vibecraft_invite');
+      await withTimeout(session(),'Открытие панели');
     }else{
-      err('Аккаунт создан. Подтвердите email по ссылке из письма. После подтверждения вернитесь сюда и войдите под теми же данными — приглашение применится автоматически.');
+      err('Аккаунт создан, но вход пока закрыт до подтверждения почты. Открой письмо на '+email+' и нажми ссылку подтверждения. После этого вернись на эту страницу и войди с тем же паролем. Код приглашения сохранён в этом браузере и применится автоматически.');
     }
-  }catch(error){err(error.message||'Не удалось завершить регистрацию. Проверьте соединение и повторите попытку.')}
-  finally{$('signupBtn').disabled=false}
-};
+  }catch(error){err(error.message||authError(error,'signup'))}
+  finally{button.disabled=false;button.textContent='Создать аккаунт'}
+});
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
 async function load(){
   if(loading)return;
